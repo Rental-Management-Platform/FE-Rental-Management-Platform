@@ -65,7 +65,7 @@ _Đây là gợi ý để việc xây có thứ tự, không phải bắt buộc
 | 41 | Report a listing | Slice 8 | done |
 | 42 | Report moderation | Slice 8 | done |
 | 43 | Revenue Excel export | Slice 8 | done |
-| 44 | Notifications | Slice 8 | planned |
+| 44 | Notifications | Slice 8 | in-progress |
 
 ## Các nhóm
 
