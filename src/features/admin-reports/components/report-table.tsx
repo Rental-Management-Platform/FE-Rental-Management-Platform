@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { REASON_LABELS } from "@/features/listing-reports/texts";
 import {
   Table,
   TableBody,
@@ -17,7 +18,6 @@ import {
   COLUMN_REPORT,
   COLUMN_REPORTER,
   COLUMN_STATUS,
-  REASON_LABELS,
   TABLE_CAPTION,
 } from "../admin-reports-text";
 import { ReportListingCell } from "./report-listing-cell";

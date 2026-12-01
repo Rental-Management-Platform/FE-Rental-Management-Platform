@@ -3,7 +3,7 @@
 // "Forms"). The labels of the five reasons are written here because the API gives codes only
 // (api-for-frontend.md 6.44); their meaning is the table of that section.
 
-import type { ListingReportReason, ListingReportStatus } from "@/lib/api/types";
+import type { ListingReportStatus } from "@/lib/api/types";
 import { formatCount } from "@/lib/format";
 
 export const ADMIN_REPORTS_TITLE = "Báo cáo tin";
@@ -21,13 +21,8 @@ export const reportsHeading = (total: number) =>
 
 export const NO_NAME = "Người dùng";
 
-export const REASON_LABELS: Record<ListingReportReason, string> = {
-  false_info: "Thông tin hoặc ảnh sai sự thật",
-  scam: "Nghi lừa đảo",
-  unavailable: "Phòng đã cho thuê mà tin vẫn hiện",
-  inappropriate: "Nội dung không phù hợp",
-  other: "Khác",
-};
+// The five reason labels are shared with the screens of the person who reports: they live in
+// `src/features/listing-reports/texts.ts` (spec 0028, AC-17), so the two can never drift apart.
 
 export const STATUS_LABELS: Record<ListingReportStatus, string> = {
   open: "Đang chờ",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DetailItem, DetailList } from "@/components/detail/row-detail";
 import { StatsZone } from "@/components/stats/stats-zone";
 import { Button } from "@/components/ui/button";
+import { REASON_LABELS } from "@/features/listing-reports/texts";
 import type { AdminListingReport } from "@/lib/api/types";
 import { FOCUS_RING } from "@/lib/focus-ring";
 import { formatDateTime } from "@/lib/format";
@@ -33,7 +34,6 @@ import {
   OPEN_MODERATION,
   OPEN_PUBLIC_PAGE,
   REASON_LABEL,
-  REASON_LABELS,
   REPORTER_LABEL,
   REPORT_ZONE_TITLE,
   RESOLUTION_REASON_LABEL,

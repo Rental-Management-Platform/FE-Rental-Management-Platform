@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { REASON_LABELS, REASON_ORDER } from "@/features/listing-reports/texts";
 import type { AdminListingReport } from "@/lib/api/types";
 import { ADMIN_REPORTS_PATH } from "../admin-reports-path";
 import {
@@ -24,14 +25,12 @@ import {
   LISTING_CHIP_FALLBACK,
   NO_NAME,
   REASON_FILTER_LABEL,
-  REASON_LABELS,
   REPORTER_CHIP_FALLBACK,
   listingChip,
   removeFilterName,
   reporterChip,
 } from "../admin-reports-text";
 import {
-  REPORT_REASONS,
   adminReportsHref,
   hasFilters,
   type ReasonFilter,
@@ -40,7 +39,7 @@ import {
 
 const REASON_OPTIONS: readonly { value: ReasonFilter; label: string }[] = [
   { value: "all", label: ALL_REASONS },
-  ...REPORT_REASONS.map((reason) => ({
+  ...REASON_ORDER.map((reason) => ({
     value: reason,
     label: REASON_LABELS[reason],
   })),

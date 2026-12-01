@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { REASON_LABELS } from "@/features/listing-reports/texts";
 import type { AdminListingReport } from "@/lib/api/types";
 import { formatDateTime } from "@/lib/format";
 import {
@@ -6,7 +7,6 @@ import {
   COLUMN_LISTING,
   COLUMN_LISTING_STATE,
   COLUMN_REPORTER,
-  REASON_LABELS,
 } from "../admin-reports-text";
 import { ReportListingCell } from "./report-listing-cell";
 import { ReportListingState, ReportStatus } from "./report-status";

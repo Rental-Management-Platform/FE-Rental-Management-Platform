@@ -6,6 +6,7 @@ import type {
   ListingReportStatus,
   Uuid,
 } from "@/lib/api/types";
+import { REASON_ORDER } from "@/features/listing-reports/texts";
 import { isUuid } from "@/lib/is-uuid";
 import { ADMIN_REPORTS_PATH } from "./admin-reports-path";
 
@@ -42,14 +43,6 @@ export const REPORT_STATUSES: readonly ListingReportStatus[] = [
   "dismissed",
 ];
 
-export const REPORT_REASONS: readonly ListingReportReason[] = [
-  "false_info",
-  "scam",
-  "unavailable",
-  "inappropriate",
-  "other",
-];
-
 /**
  * The filters an address asks for. A value the API would refuse (an unknown status or reason, an
  * id that is not a UUID) is treated as if it were not there, so it is never sent. An id with the
@@ -59,7 +52,7 @@ export function parseReportFilters(
   read: (name: string) => string | null,
 ): ReportFilters {
   const status = REPORT_STATUSES.find((value) => value === read("status"));
-  const reason = REPORT_REASONS.find((value) => value === read("reason"));
+  const reason = REASON_ORDER.find((value) => value === read("reason"));
   const listingId = read("listingId");
   const reporterId = read("reporterId");
   return {
