@@ -4,7 +4,7 @@ Shared code that has no UI: the API client, the session, form helpers, env and s
 
 ## Where things live
 
-- `api/`: `createApiClient` (`client.ts`, which also has `getBlob` for a file download), pure request helpers (`http.ts`: `buildUrl`, `parseResponse`, `parseBlobResponse`, `readRetryAfter`), the one error shape (`errors.ts`: `ApiError`, `isApiError`, `describeError`), wait times after a 429 (`rate-limits.ts`) and the query retry default (`query-retry.ts`). `server.ts` holds `serverGet`, the public read for Server Components, and `abort.ts` holds the abort signal helpers. Types of the API answers are in `types.ts`.
+- `api/`: `createApiClient` (`client.ts`, which also has `getBlob` for a file download), pure request helpers (`http.ts`: `buildUrl`, `parseResponse`, `parseBlobResponse`, `readRetryAfter`), the one error shape (`errors.ts`: `ApiError`, `isApiError`, `describeError`), wait times after a 429 (`rate-limits.ts`), the query retry default (`query-retry.ts`) and `retry-after-refresh.ts` (`retryAfterRefresh`, `isPermissionDenied`). `server.ts` holds `serverGet`, the public read for Server Components, and `abort.ts` holds the abort signal helpers. Types of the API answers are in `types.ts`.
 - `session/`: `createSession` holds the access token, `AuthProvider` and the hooks `useSession`, `useApi` and `useSessionActions` (its `refreshToken()` renews the token now and joins a refresh already running, for a screen whose permission may have been granted after the token was issued), `can(state, permission)`, and the end of session reasons.
 - `forms/`: `applyFieldErrors` and `useFormFailure` turn a failed submit into field messages, a form level message and a 429 countdown.
 - `env.ts` (browser) and `env.server.ts` (server only): the only places that read environment variables, both validated with Zod.
@@ -22,6 +22,7 @@ Shared code that has no UI: the API client, the session, form helpers, env and s
 - A new error code from the backend must be added to `ERROR_CODES` in `api/types.ts` in the same change that handles it. `http.ts` turns any code that is not in that list into `HTTP_ERROR`, so code that checks for the new one would never see it.
 - Only a server answer can end a session. A network error, a 5xx or a 429 never does.
 - Queries retry once, and only when a retry can help. Mutations never retry.
+- A call that may meet a token older than its permission goes through `retryAfterRefresh(call, refreshToken, signal)`: the first 403 `PERMISSION_DENIED` renews the token once and calls again. Use it only for a call the backend answers 403 for before it counts or writes anything (the report send and the reads of `/me/reports`). `getLandlordStats` still has its own inline copy of the same idea.
 - `can()` checks a permission only. Hiding a control is a convenience, and the backend decides.
 - Money, count, area and date formatting live in `format.ts` (`vi-VN`, `Asia/Ho_Chi_Minh`). Real features use it; only the sample screens keep their own helper in `src/app/dev/ui/screens/`.
 - The server reads public data as a guest and never holds a token. A Server Component reads through `serverGet` in `src/lib/api/server.ts`: no `Authorization` header, no cookie, never cached, a 10 second limit, and every failure is an `ApiError`.
