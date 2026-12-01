@@ -1,6 +1,7 @@
 import {
   Banknote,
   FilePlusCorner,
+  Flag,
   House,
   HousePlus,
   KeyRound,
@@ -21,6 +22,7 @@ import { ADMIN_LISTINGS_PATH } from "@/features/admin-listings/admin-listings-pa
 import { ADMIN_ORDERS_PATH } from "@/features/admin-orders/admin-orders-path";
 import { ADMIN_PERMISSIONS_PATH } from "@/features/admin-permissions/admin-permissions-path";
 import { ADMIN_PLANS_PATH } from "@/features/admin-plans/admin-plans-path";
+import { ADMIN_REPORTS_PATH } from "@/features/admin-reports/admin-reports-path";
 import { ADMIN_REVENUE_PATH } from "@/features/admin-revenue/admin-revenue-path";
 import { ADMIN_REVIEWS_PATH } from "@/features/admin-reviews/admin-reviews-path";
 import { ADMIN_USERS_PATH } from "@/features/admin-users/admin-users-path";
@@ -111,7 +113,7 @@ export const LANDLORD_TOOLS: readonly Tool[] = [
 ];
 
 // An admin tool is `soon` until the feature that ships its page turns it on: only the profile (#28),
-// the users (#20), the listing moderation (#21), the review moderation (#36), the orders of every
+// the users (#20), the listing moderation (#21), the report moderation (#42), the review moderation (#36), the orders of every
 // landlord (#25), the revenue (#26), the plans and trial settings (#22), the catalog (#23) and the
 // permissions (#24) are ready today (the rule is in spec 0008). An admin holds every permission, so no menu item
 // hides today: the field keeps the rule the same for both areas and survives a change in the
@@ -125,6 +127,14 @@ export const ADMIN_TOOLS: readonly Tool[] = [
     permission: "listing:moderate",
     status: "ready",
     href: ADMIN_LISTINGS_PATH,
+  },
+  {
+    id: "reports",
+    label: "Báo cáo tin",
+    icon: Flag,
+    permission: "report:moderate",
+    status: "ready",
+    href: ADMIN_REPORTS_PATH,
   },
   {
     id: "reviews",

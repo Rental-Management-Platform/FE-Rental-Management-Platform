@@ -111,6 +111,9 @@ export const ERROR_CODES = [
   "LISTING_REVIEW_ALREADY_EXISTS",
   "LISTING_REVIEW_HIDDEN",
   "LISTING_REVIEW_STATE_INVALID",
+  // Reports on a listing (api-for-frontend.md 6.44). These two are the admin's (feature #42).
+  "LISTING_REPORT_NOT_FOUND",
+  "LISTING_REPORT_STATE_INVALID",
   "DB_UNAVAILABLE",
   "INTERNAL_ERROR",
   "HTTP_ERROR",
@@ -275,6 +278,41 @@ export interface ModerationListing extends ListingSummary {
   status: ListingStatus;
   moderationReason: string | null;
   viewCount: number;
+}
+// Reports on a listing (api-for-frontend.md 6.44). The codes of `reason` and `status`; the Vietnamese
+// labels belong to the screen that shows them.
+export type ListingReportReason =
+  "false_info" | "scam" | "unavailable" | "inappropriate" | "other";
+export type ListingReportStatus = "open" | "resolved" | "dismissed";
+// GET /moderation/listing-reports (an item), and the answer of GET :id, resolve and dismiss. `:id`
+// is the id of the REPORT, not of the listing. `note` and `resolution.reason` are raw text a person
+// typed: show them as text, never as HTML. The email of the reporter is only in this admin shape.
+export interface AdminListingReport {
+  id: Uuid;
+  reason: ListingReportReason;
+  note: string | null;
+  status: ListingReportStatus;
+  reporter: { id: Uuid; name: string | null; email: string };
+  listing: {
+    id: Uuid;
+    code: string;
+    slug: string;
+    title: string;
+    status: ListingStatus;
+    isDeleted: boolean; // a deleted listing still shows here
+    moderationReason: string | null; // the last admin hide, only while `status` is hidden_by_admin
+    updatedAt: IsoDateTime; // a rough signal: it also changes on a hide or an unhide
+    landlord: { id: Uuid; name: string | null };
+    description?: string; // only in the detail, resolve and dismiss answers, not in the list
+  };
+  openReportCount: number; // open reports of this listing, from every reporter
+  resolution: {
+    reason: string;
+    resolvedBy: { id: Uuid; name: string | null };
+    resolvedAt: IsoDateTime;
+  } | null; // null while the report is open
+  createdAt: IsoDateTime;
+  updatedAt: IsoDateTime; // the moment an admin closed it, once closed
 }
 export type PropertyInListing = Pick<
   Property,
