@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { ChatIndicator } from "@/features/chat/components/chat-indicator";
+import { NotificationBell } from "@/features/notifications/components/notification-bell";
 import { AccountMenu } from "./account-menu";
 import { BrandLink } from "./brand";
 import {
@@ -58,6 +59,7 @@ export function PublicShell({ children, nav = PUBLIC_NAV }: PublicShellProps) {
               left and never moves the account menu. */}
           <div className="flex shrink-0 items-center gap-1">
             <ChatIndicator size="lg" />
+            <NotificationBell size="lg" />
             <div className="hidden md:block">
               <AccountMenu size="lg" />
             </div>

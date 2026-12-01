@@ -30,7 +30,8 @@ export type Track = (failed: boolean) => void;
 // Wraps a read so it reports its result. A poll that was cancelled (the person left the page, or
 // a newer ask took its place) is neither a success nor a failure. TanStack counts failures from 0
 // at every fetch, so the count that doubles the wait has to be kept by the caller (AC-10).
-const tracked =
+// Exported for the bell of notifications (spec 0029), which polls under the same rules.
+export const tracked =
   <Args extends unknown[], R>(
     track: Track | undefined,
     run: (...args: Args) => Promise<R>,

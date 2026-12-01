@@ -23,6 +23,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { ChatIndicator } from "@/features/chat/components/chat-indicator";
+import { NotificationBell } from "@/features/notifications/components/notification-bell";
 import { useSession } from "@/lib/session/auth-provider";
 import { AccountMenu } from "./account-menu";
 import { BrandLink } from "./brand";
@@ -188,6 +189,7 @@ export function WorkspaceShell({
           {/* Before the account menu, in the right aligned group (spec 0012, AC-18). */}
           <div className="ml-auto flex items-center gap-1">
             <ChatIndicator size="default" />
+            <NotificationBell size="default" />
             <AccountMenu size="default" />
           </div>
         </header>

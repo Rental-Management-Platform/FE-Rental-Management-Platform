@@ -117,6 +117,10 @@ export const ERROR_CODES = [
   "LISTING_REPORT_STATE_INVALID",
   "LISTING_REPORT_ALREADY_OPEN",
   "CANNOT_REPORT_OWN_LISTING",
+  // In app notifications (api-for-frontend.md 6.46, spec 0029): marking one that is not the
+  // caller's, and a switch for a type that does not apply to their account type.
+  "NOTIFICATION_NOT_FOUND",
+  "NOTIFICATION_TYPE_NOT_APPLICABLE",
   "DB_UNAVAILABLE",
   "INTERNAL_ERROR",
   "HTTP_ERROR",
@@ -809,4 +813,52 @@ export interface AdminOverview {
   };
   // Exactly `period.days` items, oldest day first.
   series: AdminOverviewDay[];
+}
+
+// ---------- In app notifications (6.46, spec 0029) ----------
+// The six kinds. A landlord gets four, an admin two, a renter none.
+export type NotificationType =
+  | "listing_hidden"
+  | "new_follower"
+  | "new_review"
+  | "new_listing_review"
+  | "listing_reported"
+  | "order_paid";
+export type NotificationTargetKind =
+  "listing" | "landlord" | "listing_report" | "order";
+// An item of GET /me/notifications, and the answer of PATCH /me/notifications/:id/read. `title` and
+// `body` are text the backend built from raw user text (a listing title, an admin's reason): draw
+// them as text, never as HTML. `target` is `null` for `new_follower`, and may point at something that
+// was deleted since. There is no `data`, `recipientId`, follower or reporter field.
+export interface AppNotification {
+  id: Uuid;
+  type: NotificationType;
+  title: string;
+  body: string;
+  target: { kind: NotificationTargetKind; id: Uuid } | null;
+  isRead: boolean;
+  readAt: IsoDateTime | null;
+  createdAt: IsoDateTime;
+}
+// GET /me/notifications/unread-count: exact, and equal to `total` of the unread list.
+export interface UnreadCount {
+  count: number;
+}
+// POST /me/notifications/read-all: answered with 200, not 201.
+export interface MarkAllReadResult {
+  updated: number;
+}
+// An item of GET and PATCH /me/notification-preferences. `label` is built by the backend: show it as
+// it comes.
+export interface NotificationPreference {
+  type: NotificationType;
+  label: string;
+  enabled: boolean;
+}
+export interface NotificationPreferences {
+  items: NotificationPreference[];
+}
+// The body of PATCH /me/notification-preferences: 1 to 6 items, no repeated `type`.
+export interface NotificationPreferencesPatch {
+  items: { type: NotificationType; enabled: boolean }[];
 }
