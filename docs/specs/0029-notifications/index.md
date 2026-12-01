@@ -147,9 +147,9 @@ Order follows the project's Tracer Bullet approach (`AGENTS.md`): the first mile
 3. [ ] Add the route `/account/notifications` with the gate, `instant = false`, the first page of the list as plain rows and the loading and failure states, and try it as a landlord against the demo backend: the number shows and the page lists the rows, satisfies **AC-5**, **AC-6**, **AC-7**.
 
 **M2: the list in full**
-4. [ ] Add `NotificationTabs` (all, unread, settings as real links), the address parsing, the pagination with the past the end redirect, the heading count and every state of the list (empty per tab, error, 429, 400, 403), satisfies **AC-5**, **AC-6**, **AC-13**.
-5. [ ] Add opening a row: `toNotificationHref`, `markRead` with the pure cache edits (`notification-cache.ts`), the immediate drop of the bell number and the background read, the `null` target button, the failure toast, satisfies **AC-8**, **AC-9**, **AC-14**.
-6. [ ] Add `MarkAllReadButton` with its cache edit and toast, and the read again of the lists when the polled count goes up, satisfies **AC-10**, **AC-11**.
+4. [x] Add `NotificationTabs` (all, unread, settings as real links), the address parsing, the pagination with the past the end redirect, the heading count and every state of the list (empty per tab, error, 429, 400, 403), satisfies **AC-5**, **AC-6**, **AC-13**.
+5. [x] Add opening a row: `toNotificationHref`, `markRead` with the pure cache edits (`notification-cache.ts`), the immediate drop of the bell number and the background read, the `null` target button, the failure toast, satisfies **AC-8**, **AC-9**, **AC-14**.
+6. [x] Add `MarkAllReadButton` with its cache edit and toast, and the read again of the lists when the polled count goes up, satisfies **AC-10**, **AC-11**.
 
 **M3: settings**
 7. [ ] Add `getPreferences` and `savePreference`, the `PreferencesPanel` with one switch per item that saves at once, the toasts with the consequence, the rollback on failure, the empty and failure states and the reason for a switch that is off, satisfies **AC-12**, **AC-13**.

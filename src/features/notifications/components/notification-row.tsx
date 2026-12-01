@@ -1,7 +1,65 @@
+"use client";
+
+import Link from "next/link";
 import type { AppNotification } from "@/lib/api/types";
+import { FOCUS_RING } from "@/lib/focus-ring";
 import { formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { toNotificationHref } from "../notification-href";
 import { UNREAD_MARK } from "../texts";
+
+// The row is one control that runs edge to edge in its zone, so its ring sits inside (the same as a
+// row of the chat inbox).
+const ROW_CONTROL = cn(
+  FOCUS_RING,
+  "flex w-full px-(--card-spacing) py-4 text-left transition-colors hover:bg-accent focus-visible:ring-offset-0 focus-visible:ring-inset",
+);
+
+interface NotificationRowProps {
+  notification: AppNotification;
+  /** Marks the notification read. It does not wait, and the page it opens does not wait for it. */
+  onOpen: (notification: AppNotification) => void;
+}
+
+/**
+ * One notification as one control (spec 0029, AC-7 to AC-9): a link to the page it points to
+ * (`toNotificationHref`), or a button when there is no page (`target` is `null`, a kind this build
+ * does not know, or an id that is not a UUID), which only marks it read.
+ *
+ * Opening it marks it read: a plain click, a Ctrl or Command click (still a click) and a middle
+ * click (an `auxclick` with button 1) all call `onOpen`, and none of them stops the link from
+ * opening. The keyboard Enter on a link is a click too.
+ */
+export function NotificationRow({
+  notification,
+  onOpen,
+}: NotificationRowProps) {
+  const href = toNotificationHref(notification.target);
+  return (
+    <li>
+      {href === null ? (
+        <button
+          type="button"
+          className={ROW_CONTROL}
+          onClick={() => onOpen(notification)}
+        >
+          <NotificationContent notification={notification} />
+        </button>
+      ) : (
+        <Link
+          href={href}
+          className={ROW_CONTROL}
+          onClick={() => onOpen(notification)}
+          onAuxClick={(event) => {
+            if (event.button === 1) onOpen(notification);
+          }}
+        >
+          <NotificationContent notification={notification} />
+        </Link>
+      )}
+    </li>
+  );
+}
 
 /**
  * What one notification shows, in this order (spec 0029, AC-7): a mark for unread (a dot with a

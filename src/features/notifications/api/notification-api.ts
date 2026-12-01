@@ -1,6 +1,12 @@
 import type { ApiClient } from "@/lib/api/client";
 import { retryAfterRefresh } from "@/lib/api/retry-after-refresh";
-import type { AppNotification, Page, UnreadCount } from "@/lib/api/types";
+import type {
+  AppNotification,
+  MarkAllReadResult,
+  Page,
+  UnreadCount,
+  Uuid,
+} from "@/lib/api/types";
 
 /** How many rows one page of the list asks for (spec 0029, AC-6). The API allows 1 to 50. */
 export const NOTIFICATIONS_PAGE_SIZE = 20;
@@ -25,6 +31,37 @@ export function getUnreadCount(
     () => api.get<UnreadCount>("/me/notifications/unread-count", { signal }),
     refreshToken,
     signal,
+  );
+}
+
+/**
+ * `PATCH /me/notifications/:id/read` (api-for-frontend.md, 6.46): no body, answers 200 with the
+ * notification as read. A repeat answers 200 with the same `readAt`, so it is safe to repeat. A 404
+ * `NOTIFICATION_NOT_FOUND` is a missing id or the notification of another person (the same answer).
+ * Needs `notification:update` and a login that is still current (403 `ACCOUNT_LOCKED`).
+ */
+export function markNotificationRead(
+  api: ApiClient,
+  refreshToken: () => Promise<void>,
+  id: Uuid,
+): Promise<AppNotification> {
+  return retryAfterRefresh(
+    () => api.patch<AppNotification>(`/me/notifications/${id}/read`),
+    refreshToken,
+  );
+}
+
+/**
+ * `POST /me/notifications/read-all` (api-for-frontend.md, 6.46): no body, answers **200** (not 201)
+ * with `{ updated }`, the number of notifications that just changed. A repeat answers 0.
+ */
+export function markAllNotificationsRead(
+  api: ApiClient,
+  refreshToken: () => Promise<void>,
+): Promise<MarkAllReadResult> {
+  return retryAfterRefresh(
+    () => api.post<MarkAllReadResult>("/me/notifications/read-all"),
+    refreshToken,
   );
 }
 
