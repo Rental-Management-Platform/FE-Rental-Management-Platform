@@ -10,9 +10,11 @@ import { useApi } from "@/lib/session/auth-provider";
 import { downloadRevenueExport } from "../api/revenue-export";
 import { classifyExportError, type ExportFailure } from "../export-failure";
 import {
+  checkPeriod,
   DEFAULT_EXPORT_TYPE,
   revenueExportFileName,
   seedPeriod,
+  type ExportFieldErrors,
   type RevenueExportPeriod,
   type RevenueExportType,
 } from "../revenue-export";
@@ -44,11 +46,20 @@ export function useRevenueExport() {
     ),
   }));
   const [failure, setFailure] = useState<ExportFailure | null>(null);
+  // True once a press found a problem. From then on the problems follow the fields as they change.
+  const [tried, setTried] = useState(false);
   const inFlight = useRef(false);
   const controller = useRef<AbortController | null>(null);
 
   // A type is given a draft when it is chosen, so the fallback is only for the types' sake.
   const period = drafts[type] ?? seedPeriod(type, todayInVietnam(new Date()));
+
+  // What is written under the fields: the checks of the browser once a press found a problem, over
+  // the messages of a 400 (which go away with the next change). "Today" is read at each render.
+  const errors: ExportFieldErrors = {
+    ...(failure?.kind === "invalid" ? failure.fields : {}),
+    ...(tried ? checkPeriod(period, todayInVietnam(new Date())) : {}),
+  };
 
   const read = useMutation({
     mutationFn: ({
@@ -62,7 +73,7 @@ export function useRevenueExport() {
 
   useEffect(() => () => controller.current?.abort(), []);
 
-  // An old failure says nothing about a period that was not tried.
+  // An old failure and the old messages say nothing about a type that was not tried.
   const chooseType = (next: RevenueExportType) => {
     if (drafts[next] === undefined) {
       setDrafts({
@@ -72,6 +83,7 @@ export function useRevenueExport() {
     }
     setType(next);
     setFailure(null);
+    setTried(false);
   };
 
   const change = (next: RevenueExportPeriod) => {
@@ -81,6 +93,13 @@ export function useRevenueExport() {
 
   const download = async () => {
     if (inFlight.current) return;
+    // A period that cannot be sent is not sent: the problem is written under its field.
+    if (
+      Object.keys(checkPeriod(period, todayInVietnam(new Date()))).length > 0
+    ) {
+      setTried(true);
+      return;
+    }
     inFlight.current = true;
     setFailure(null);
     const abort = new AbortController();
@@ -95,7 +114,7 @@ export function useRevenueExport() {
     } catch (error) {
       // The person left the page, or the session changed under the request: nothing to show.
       if (isAbortError(error)) return;
-      setFailure(classifyExportError(error));
+      setFailure(classifyExportError(error, sent.type));
     } finally {
       inFlight.current = false;
     }
@@ -104,6 +123,7 @@ export function useRevenueExport() {
   return {
     type,
     period,
+    errors,
     chooseType,
     change,
     failure,

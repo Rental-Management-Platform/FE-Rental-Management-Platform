@@ -75,6 +75,18 @@ export const EXPORT_FROM_MONTH_LABEL = "Từ tháng";
 export const EXPORT_TO_MONTH_LABEL = "Đến tháng";
 export const EXPORT_FROM_YEAR_LABEL = "Từ năm";
 export const EXPORT_TO_YEAR_LABEL = "Đến năm";
+// Why a period cannot be sent (spec 0027, AC-5): written under its field, after a press. The first
+// two are the words of the custom range of the range bar.
+export const EXPORT_PICK_FROM_DAY = "Chọn ngày bắt đầu";
+export const EXPORT_PICK_TO_DAY = "Chọn ngày kết thúc";
+export const EXPORT_DAY_ORDER = "Ngày kết thúc không được trước ngày bắt đầu";
+export const EXPORT_DAY_AFTER_TODAY = "Ngày kết thúc không được sau hôm nay";
+export const EXPORT_MONTH_NOT_BEGUN = "Tháng này chưa bắt đầu";
+export const EXPORT_QUARTER_NOT_BEGUN = "Quý này chưa bắt đầu";
+export const EXPORT_MONTH_ORDER =
+  "Tháng kết thúc không được trước tháng bắt đầu";
+export const EXPORT_TO_MONTH_NOT_BEGUN = "Tháng kết thúc chưa bắt đầu";
+export const EXPORT_YEAR_ORDER = "Năm kết thúc không được trước năm bắt đầu";
 /** "Tháng 11": an item of the month select, from its two digits (`11`). */
 export const exportMonthOption = (month: string) => `Tháng ${Number(month)}`;
 /** "Quý 4": an item of the quarter select. */

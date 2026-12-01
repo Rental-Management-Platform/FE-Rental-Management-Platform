@@ -5,6 +5,17 @@
 // nothing here computes an end date.
 import type { DateOnly } from "@/lib/api/types";
 import { defaultRange } from "@/lib/date-range";
+import {
+  EXPORT_DAY_AFTER_TODAY,
+  EXPORT_DAY_ORDER,
+  EXPORT_MONTH_NOT_BEGUN,
+  EXPORT_MONTH_ORDER,
+  EXPORT_PICK_FROM_DAY,
+  EXPORT_PICK_TO_DAY,
+  EXPORT_QUARTER_NOT_BEGUN,
+  EXPORT_TO_MONTH_NOT_BEGUN,
+  EXPORT_YEAR_ORDER,
+} from "./revenue-text";
 
 /** The media type of an ok answer. Anything else behind a 200 is not the file. */
 export const XLSX_TYPE =
@@ -107,6 +118,95 @@ export function seedPeriod(
 export const periodQuery = (
   period: RevenueExportPeriod,
 ): Record<string, string> => ({ ...period });
+
+/**
+ * The places an error can be written under: one for each parameter the zone shows. A month is one
+ * slot (`month`, under the pair of selects), because the API takes it as one parameter.
+ */
+export type ExportSlot =
+  | "from"
+  | "to"
+  | "month"
+  | "quarter"
+  | "year"
+  | "fromMonth"
+  | "toMonth"
+  | "fromYear"
+  | "toYear";
+
+/** The error of each slot of the chosen type. An empty object means the period can be sent. */
+export type ExportFieldErrors = Partial<Record<ExportSlot, string>>;
+
+/** The slots a type shows, so an answer of the server can be put under the right field. */
+export function exportSlots(type: RevenueExportType): readonly ExportSlot[] {
+  switch (type) {
+    case "dayRange":
+      return ["from", "to"];
+    case "month":
+      return ["month"];
+    case "quarter":
+      return ["quarter", "year"];
+    case "monthRange":
+      return ["fromMonth", "toMonth"];
+    case "year":
+      return ["year"];
+    case "yearRange":
+      return ["fromYear", "toYear"];
+  }
+}
+
+// The month a quarter starts in, as `YYYY-MM`.
+const quarterStart = (year: string, quarter: ExportQuarter): string =>
+  joinMonth(year, String((Number(quarter) - 1) * 3 + 1).padStart(2, "0"));
+
+/**
+ * Whether a period can be sent, as the errors by slot (spec 0027, AC-5 and AC-6): a day not chosen,
+ * an end before its start, an end day after today, and a month or a quarter that has not begun. The
+ * month, quarter or year that is running is allowed. It works out only the first day of a month or
+ * a quarter to compare with `today`, never an end date, and it sets no limit on the length of a day
+ * range, because the export has none (the 366 day limit of the range bar does not apply). Days and
+ * months in the contract's pattern compare as text.
+ */
+export function checkPeriod(
+  period: RevenueExportPeriod,
+  today: DateOnly,
+): ExportFieldErrors {
+  const thisMonth = today.slice(0, 7);
+  switch (period.type) {
+    case "dayRange": {
+      const { from, to } = period;
+      if (from === "") {
+        return {
+          from: EXPORT_PICK_FROM_DAY,
+          ...(to === "" ? { to: EXPORT_PICK_TO_DAY } : {}),
+        };
+      }
+      if (to === "") return { to: EXPORT_PICK_TO_DAY };
+      if (to < from) return { to: EXPORT_DAY_ORDER };
+      if (to > today) return { to: EXPORT_DAY_AFTER_TODAY };
+      return {};
+    }
+    case "month":
+      return period.month > thisMonth ? { month: EXPORT_MONTH_NOT_BEGUN } : {};
+    case "quarter":
+      return quarterStart(period.year, period.quarter) > thisMonth
+        ? { quarter: EXPORT_QUARTER_NOT_BEGUN }
+        : {};
+    case "monthRange":
+      if (period.toMonth < period.fromMonth) {
+        return { toMonth: EXPORT_MONTH_ORDER };
+      }
+      return period.toMonth > thisMonth
+        ? { toMonth: EXPORT_TO_MONTH_NOT_BEGUN }
+        : {};
+    case "year":
+      return {};
+    case "yearRange":
+      return period.toYear < period.fromYear
+        ? { toYear: EXPORT_YEAR_ORDER }
+        : {};
+  }
+}
 
 /**
  * The name the browser saves the file under. `Content-Disposition` cannot be read across origins

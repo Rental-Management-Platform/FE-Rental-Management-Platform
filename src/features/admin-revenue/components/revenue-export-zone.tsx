@@ -40,8 +40,16 @@ import { ExportPeriodFields } from "./export-period-fields";
  * hides itself without `order:report`, so it never shows to someone the API would refuse.
  */
 export function RevenueExportZone() {
-  const { type, period, chooseType, change, failure, pending, download } =
-    useRevenueExport();
+  const {
+    type,
+    period,
+    errors,
+    chooseType,
+    change,
+    failure,
+    pending,
+    download,
+  } = useRevenueExport();
   const typeId = useId();
   // The countdown of a 429 only. Any other failure (or none) is no wait.
   const secondsLeft = useCountdown(
@@ -75,6 +83,7 @@ export function RevenueExportZone() {
       </Field>
       <ExportPeriodFields
         period={period}
+        errors={errors}
         onChange={change}
         disabled={pending}
       />
@@ -102,7 +111,8 @@ export function RevenueExportZone() {
 
 // One notice under the controls. A refusal is words with an icon (a quiet warning), a 429 is the
 // shared notice with its countdown, and anything else is a red alert that names the support code of
-// a 5xx. `session` draws nothing here, because the session layer already handles it.
+// a 5xx. `session` draws nothing here, because the session layer already handles it, and `invalid`
+// draws nothing because its messages are under the fields.
 function ExportNotice({ failure }: { failure: ExportFailure }) {
   switch (failure.kind) {
     case "rate-limited":
@@ -129,6 +139,7 @@ function ExportNotice({ failure }: { failure: ExportFailure }) {
         </Alert>
       );
     }
+    case "invalid":
     case "session":
       return null;
   }
