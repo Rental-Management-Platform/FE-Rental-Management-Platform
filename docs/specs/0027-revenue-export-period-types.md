@@ -211,7 +211,7 @@ Build approach: Tracer Bullet (from `AGENTS.md`). The first slice fixes the brok
 ## Follow-up
 
 - [x] Scope row #43 said `days` and "bốn giá trị 7, 30, 90 và 365 ngày". On 2026-12-01 it was linked to this spec, moved from `done` to `in-progress`, and its description, "Done when" line and file name rule now name the six types. The first build (by `days`) stays on the row as history.
-- [ ] The note at the end of spec 0026 (added by `/develop`) describes the zone with four periods and says a free `from` and `to` for the file is not in the API. Both are out of date after this change; add a pointer to this spec.
+- [x] The note at the end of spec 0026 (added by `/develop`) described the zone with four periods and said a free `from` and `to` for the file is not in the API. Both were out of date after this change. On 2026-12-01 a line was added under that note, pointing to this spec.
 - [ ] `/sync` should rewrite the two lines in `src/features/admin-revenue/AGENTS.md` that say 7, 30, 90 or 365 and `doanh-thu-<days>-ngay-<today>.xlsx`, and the file list at the top of that note (`revenue-export.ts` now exports the period functions).
 - [ ] If admins need days before January of last year, give `DatePicker` optional year bounds, and widen `exportYears` with it. Enrolled in the Deferred list of the scope (`docs/scope/index.md`).
 - [ ] A shortcut that copies the range of the page into the day fields is not in this spec. Ask again if people want the file for exactly the days they are looking at. Enrolled in the same Deferred item.
