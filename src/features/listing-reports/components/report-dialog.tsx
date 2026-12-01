@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, useForm, useWatch, type Path } from "react-hook-form";
 import { FailureNotice } from "@/components/form/failure-notice";
 import { FormField } from "@/components/form/form-field";
@@ -111,6 +111,7 @@ function ReportForm({
     control,
     handleSubmit,
     setError,
+    setFocus,
     clearErrors,
     formState: { errors },
   } = useForm<ReportInput, unknown, ReportValues>({
@@ -125,6 +126,18 @@ function ReportForm({
   // State lags a render behind a fast second press, so a ref says "a request is running" at once.
   const inFlight = useRef(false);
   const [reason, note] = useWatch({ control, name: ["reason", "note"] });
+  // A failed send wants focus on the first field that got a message (spec 0028, AC-8).
+  const wantsFocus = useRef(false);
+
+  // React Hook Form moves focus the moment a server message is set, and by then every input of
+  // this form is still off (AC-5), so that move would land on nothing. Wait until the inputs are
+  // back, then focus the first field that has a message, in screen order.
+  useEffect(() => {
+    if (pending || !wantsFocus.current) return;
+    wantsFocus.current = false;
+    const first = FIELDS.find((name) => errors[name] !== undefined);
+    if (first !== undefined) setFocus(first);
+  }, [pending, errors, setFocus]);
 
   const clearFailure = () => {
     clear();
@@ -141,7 +154,10 @@ function ReportForm({
       await onSubmit(toSendInput(values));
     } catch (error) {
       // The session changed under the request (a sign out in this tab): nothing to show.
-      if (!isAbortError(error)) report(error);
+      if (!isAbortError(error)) {
+        wantsFocus.current = true;
+        report(error);
+      }
     } finally {
       inFlight.current = false;
       setPending(false);

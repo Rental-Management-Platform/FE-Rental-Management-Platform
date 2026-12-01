@@ -7,6 +7,9 @@ import type { SessionState } from "@/lib/session/create-session";
 /** The page of the reports a person sent (spec 0028, AC-12). It sits in the account group. */
 export const MY_REPORTS_PATH = "/account/reports";
 
+/** Where "Xem báo cáo" of the line goes: the page, on the tab of reports still open. */
+export const MY_OPEN_REPORTS_HREF = `${MY_REPORTS_PATH}?status=open`;
+
 type UserSession = Extract<SessionState, { status: "user" }>;
 
 /**
