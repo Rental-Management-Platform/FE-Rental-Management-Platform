@@ -111,9 +111,12 @@ export const ERROR_CODES = [
   "LISTING_REVIEW_ALREADY_EXISTS",
   "LISTING_REVIEW_HIDDEN",
   "LISTING_REVIEW_STATE_INVALID",
-  // Reports on a listing (api-for-frontend.md 6.44). These two are the admin's (feature #42).
+  // Reports on a listing (api-for-frontend.md 6.44). The first two are the admin's (feature #42),
+  // the last two are the reporter's (feature #41, spec 0028).
   "LISTING_REPORT_NOT_FOUND",
   "LISTING_REPORT_STATE_INVALID",
+  "LISTING_REPORT_ALREADY_OPEN",
+  "CANNOT_REPORT_OWN_LISTING",
   "DB_UNAVAILABLE",
   "INTERNAL_ERROR",
   "HTTP_ERROR",
@@ -313,6 +316,24 @@ export interface AdminListingReport {
   } | null; // null while the report is open
   createdAt: IsoDateTime;
   updatedAt: IsoDateTime; // the moment an admin closed it, once closed
+}
+// The reporter's own view of a report: the answer of `POST /listings/:id/reports` and each item of
+// `GET /me/reports` (spec 0028). Seven fields. There is no reporter, email, resolution or admin
+// field, and `listing.slug` is computed by the backend at read time, so use it as it comes.
+export interface ListingReport {
+  id: Uuid;
+  reason: ListingReportReason;
+  note: string | null; // raw text the person typed: draw it as text, never as HTML
+  status: ListingReportStatus;
+  listing: { id: Uuid; code: string; slug: string; title: string };
+  createdAt: IsoDateTime;
+  updatedAt: IsoDateTime; // the moment an admin closed it, once closed
+}
+// The body of `POST /listings/:id/reports`. `note` is left out when empty, and is required for
+// `other`. Nothing else may be sent (a stray field is a 400).
+export interface SendReportInput {
+  reason: ListingReportReason;
+  note?: string;
 }
 export type PropertyInListing = Pick<
   Property,

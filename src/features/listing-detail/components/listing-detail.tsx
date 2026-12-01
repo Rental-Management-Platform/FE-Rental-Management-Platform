@@ -27,6 +27,7 @@ import { DetailHeart } from "@/features/favorites/components/detail-heart";
 import { ListingsFailure } from "@/features/listing-search/components/listings-failure";
 import { ListingReviews } from "@/features/listing-reviews/components/listing-reviews";
 import { LISTING_REVIEWS_HEADING } from "@/features/listing-reviews/texts";
+import { ReportControl } from "@/features/listing-reports/components/report-control";
 import { ReviewsZoneSkeleton } from "@/features/reviews/components/reviews-zone-skeleton";
 import { getListing } from "../api/get-listing";
 import { breadcrumbJsonLd, serializeJsonLd } from "../json-ld";
@@ -184,25 +185,34 @@ export async function ListingDetail({ params }: { params: Params }) {
           </CardContent>
         </Card>
 
-        {/* The contact zone reads the session in the browser (AC-7 to AC-9). The server HTML has no
-            phone number: a guest read answers `landlord.phone` as null. */}
-        <aside
-          aria-label="Liên hệ chủ trọ"
+        {/* The contact column: the contact zone and, under it, the report control (spec 0028,
+            AC-1). Both read the session in the browser. The contact zone shows no phone number in
+            the server HTML (a guest read answers `landlord.phone` as null), and the control holds
+            only a 44 px box there. The wrapper carries the grid place and the sticky offset, so the
+            contact `aside` keeps its label `Liên hệ chủ trọ` as it was. */}
+        <div
           className={
             hasDescription
-              ? "lg:sticky lg:top-24 lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:self-start"
-              : "lg:sticky lg:top-24 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-start"
+              ? "flex flex-col gap-3 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:self-start"
+              : "flex flex-col gap-3 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:self-start"
           }
         >
-          <ListingContact
-            id={listing.id}
-            title={listing.title}
-            code={listing.code}
+          <aside aria-label="Liên hệ chủ trọ">
+            <ListingContact
+              id={listing.id}
+              title={listing.title}
+              code={listing.code}
+              path={canonicalPath}
+              landlord={{ id: landlord.id, name: landlord.name }}
+              createdAt={listing.createdAt}
+            />
+          </aside>
+          <ReportControl
+            listingId={listing.id}
+            landlordId={landlord.id}
             path={canonicalPath}
-            landlord={{ id: landlord.id, name: landlord.name }}
-            createdAt={listing.createdAt}
           />
-        </aside>
+        </div>
 
         {hasDescription && (
           <Card className="lg:col-start-1">
