@@ -11,6 +11,7 @@ import type { ShownRevenue } from "../revenue-view";
 import { GroupSwitch } from "./group-switch";
 import { PlansZone } from "./plans-zone";
 import { RevenueChartZone } from "./revenue-chart-zone";
+import { RevenueExportZone } from "./revenue-export-zone";
 import { RevenueScreenSkeleton, RevenueSkeleton } from "./revenue-skeleton";
 import { RevenueTotals } from "./revenue-totals";
 
@@ -59,6 +60,9 @@ export function RevenueScreen() {
       ) : (
         <RevenueSkeleton />
       )}
+      {/* The file has its own period and does not depend on the view above, so it stays under
+          every state of the read, a failed one included. */}
+      <RevenueExportZone />
     </div>
   );
 }

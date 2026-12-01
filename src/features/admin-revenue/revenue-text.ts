@@ -49,6 +49,20 @@ export const PLANS_EMPTY_TEXT = "Chưa có đơn nào được trả trong kho�
 /** "20 đơn": the quiet line of a plan row and of its "Tổng" row. */
 export const ordersLine = (count: number) => `${formatCount(count)} đơn`;
 
+// The Excel zone (scope #43). The file has its own period: the last N days ending today, not the
+// range of the page, so the zone says so once. The money in the file is a test payment too.
+export const EXPORT_ZONE_TITLE = "Tải file Excel (thanh toán thử)";
+export const EXPORT_LEAD =
+  "File tính theo các ngày gần nhất, kết thúc hôm nay, không theo khoảng ngày đang chọn ở trên.";
+export const EXPORT_DAYS_LABEL = "Kỳ của file";
+export const exportDaysOption = (days: number) => `${days} ngày gần nhất`;
+export const EXPORT_BUTTON = "Tải Excel";
+export const EXPORTING = "Đang tải file";
+export const exportedToast = (fileName: string) => `Đã tải ${fileName}`;
+export const EXPORT_FAILED_TITLE = "Không tải được file Excel";
+export const EXPORT_DENIED_MESSAGE =
+  "Tài khoản của bạn chưa có quyền tải file doanh thu.";
+
 /**
  * What a screen reader hears for the chart of a tab: what it shows, the range, then the total of
  * the answer (`paidAmount` or `paidCount`, never a sum of the points):

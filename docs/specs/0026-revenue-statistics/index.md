@@ -187,6 +187,8 @@ Every AC appears in at least one task and every task names an AC.
 - [ ] `design.md` has no chart rules. Add the short "Charts" note asked for in specs 0024 and 0025 (the `primary` line on a light area, the dashed `info` line, no animation, grid from `border`), and a line about money axes in full numbers.
 - [ ] `/sync` should record `src/features/admin-revenue/` and the new props of the shared chart and table in the nested `AGENTS.md` files.
 
+**Note, 2026-12-01 (scope #43, added by `/develop` when the Excel export was built, not by `/architect`)**: this spec was written before the backend had an export, and two lines above are out of date. "Export (the API has none)" under Out of scope, and the export item in this list, no longer hold for the Excel file: `GET /orders/revenue/export?days=N` (contract 6.45) now exists, and the page has a fifth zone, "Tải file Excel (thanh toán thử)", under the plan zone. It has a choice of 7, 30, 90 or 365 days of its own, because the file counts the last N days ending today and never follows the range of the page, and a button "Tải Excel". It is drawn under every state of the read, a failed one included, and only inside the screen that already needs `order:report`. AC-14 lists one `h1` and three `h2` headings; there is now a fourth `h2` after the plans. Nothing else in this spec changes. CSV export, a sheet by day and a free `from` and `to` for the file are still not in the API. The code is in `src/features/admin-revenue/` (`revenue-export.ts`, `export-failure.ts`, `api/revenue-export.ts`, `hooks/use-revenue-export.ts`, `components/revenue-export-zone.tsx`).
+
 ## Rationale
 
 Reasoning and options: see [rationale.md](rationale.md).

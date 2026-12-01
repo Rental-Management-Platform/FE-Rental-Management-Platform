@@ -150,3 +150,30 @@ export async function parseResponse<T>(
   }
   throw errorFromResponse(response, parsed?.value, request);
 }
+
+/**
+ * Turns the answer to a file download into its `Blob`, or throws an `ApiError`. An error answer is
+ * still JSON, read like any other. An ok answer must carry the media type the caller expects
+ * (parameters such as `; charset` are ignored): anything else, such as a JSON body behind a 200,
+ * is `INVALID_RESPONSE`, so a broken file is never handed to the person.
+ */
+export async function parseBlobResponse(
+  response: Response,
+  request: RequestTarget,
+  blobType: string,
+): Promise<Blob> {
+  if (response.ok) {
+    const type = response.headers
+      .get("Content-Type")
+      ?.split(";")[0]
+      ?.trim()
+      .toLowerCase();
+    if (type === blobType.toLowerCase()) return response.blob();
+    // Read it anyway, so the browser does not report the finished request as "canceled".
+    await response.text();
+    throw invalidResponseError(response.status);
+  }
+
+  const parsed = tryParseJson(await response.text());
+  throw errorFromResponse(response, parsed?.value, request);
+}

@@ -7,7 +7,7 @@ import {
   timeoutError,
   type ApiError,
 } from "./errors";
-import { buildUrl, parseResponse, type Query } from "./http";
+import { buildUrl, parseBlobResponse, parseResponse, type Query } from "./http";
 
 // Each attempt (a send, a refresh, a resend) gets its own time limit.
 const REQUEST_TIMEOUT_MS = 20_000;
@@ -39,13 +39,26 @@ export interface RequestOptions {
    * Only a call that is slow by nature sets it, such as a photo upload (spec 0007, AC-13).
    */
   timeoutMs?: number;
+  /**
+   * Set only by `getBlob`: the answer is a file of this media type, returned as a `Blob`. An ok
+   * answer of another type is `INVALID_RESPONSE`. Without it the answer is JSON.
+   */
+  blobType?: string;
 }
 
-type CallOptions = Omit<RequestOptions, "method" | "path" | "body">;
+type CallOptions = Omit<
+  RequestOptions,
+  "method" | "path" | "body" | "blobType"
+>;
 
 export interface ApiClient {
   request<T>(options: RequestOptions): Promise<T>;
   get<T>(path: string, options?: CallOptions): Promise<T>;
+  /**
+   * A file download (a spreadsheet). It goes through the same token, refresh and abort rules as
+   * every call, because the token lives only in the session and a plain link cannot carry it.
+   */
+  getBlob(path: string, blobType: string, options?: CallOptions): Promise<Blob>;
   post<T>(path: string, body?: unknown, options?: CallOptions): Promise<T>;
   patch<T>(path: string, body?: unknown, options?: CallOptions): Promise<T>;
   delete<T>(path: string, options?: CallOptions): Promise<T>;
@@ -139,7 +152,10 @@ export function createApiClient(deps: ApiClientDeps): SessionApiClient {
       const response = await doFetch(url, {
         method,
         headers: {
-          Accept: "application/json",
+          // A file is asked for with the browser's own `Accept` (`*/*`); its errors stay JSON.
+          ...(options.blobType === undefined && {
+            Accept: "application/json",
+          }),
           // FormData sets its own Content-Type, with the boundary.
           ...(hasBody && !isForm && { "Content-Type": "application/json" }),
           ...headers,
@@ -153,7 +169,10 @@ export function createApiClient(deps: ApiClientDeps): SessionApiClient {
         credentials: options.path.startsWith("/auth/") ? "include" : undefined,
         signal,
       });
-      return await parseResponse<T>(response, { method, path: options.path });
+      const target = { method, path: options.path };
+      return options.blobType === undefined
+        ? await parseResponse<T>(response, target)
+        : ((await parseBlobResponse(response, target, options.blobType)) as T);
     } catch (error) {
       if (isApiError(error)) throw error;
       if (options.signal?.aborted || sessionSignal?.aborted) {
@@ -231,6 +250,8 @@ export function createApiClient(deps: ApiClientDeps): SessionApiClient {
     request,
     requestWithToken,
     get: (path, options) => request({ ...options, method: "GET", path }),
+    getBlob: (path, blobType, options) =>
+      request<Blob>({ ...options, method: "GET", path, blobType }),
     post: (path, body, options) =>
       request({ ...options, method: "POST", path, body }),
     patch: (path, body, options) =>
