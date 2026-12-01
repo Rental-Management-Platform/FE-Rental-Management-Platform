@@ -30,7 +30,8 @@ export const ITEM_LABEL = "thông báo";
 export const notificationsHeading = (total: number) =>
   `${formatCount(total)} thông báo`;
 
-// States (AC-13).
+// States (AC-13). The hidden text of a loading skeleton, read by a screen reader.
+export const LOADING_LABEL = "Đang tải";
 export const NO_NOTIFICATIONS_TITLE = "Chưa có thông báo nào";
 export const NO_UNREAD_TITLE = "Không có thông báo chưa đọc";
 export const LIST_FAILED_TITLE = "Không tải được thông báo";

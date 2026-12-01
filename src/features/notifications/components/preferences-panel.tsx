@@ -20,6 +20,7 @@ import { preferencesQuery } from "../api/notification-queries";
 import { useSavePreference } from "../hooks/use-save-preference";
 import {
   FORBIDDEN_MESSAGE,
+  LOADING_LABEL,
   NO_PREFERENCES_TITLE,
   PREFERENCES_FAILED_TITLE,
   PREFERENCES_HEADING,
@@ -113,7 +114,7 @@ export function PreferencesSkeleton() {
   return (
     <div aria-busy="true">
       <span role="status" className="sr-only">
-        Đang tải
+        {LOADING_LABEL}
       </span>
       <ul className="flex flex-col divide-y border-t">
         {[0, 1, 2, 3].map((row) => (

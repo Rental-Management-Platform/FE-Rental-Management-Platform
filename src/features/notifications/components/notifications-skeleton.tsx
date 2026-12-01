@@ -1,4 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { LOADING_LABEL } from "../texts";
 
 const ROWS = [0, 1, 2, 3, 4];
 
@@ -11,7 +12,7 @@ export function NotificationRowsSkeleton() {
   return (
     <div aria-busy="true">
       <span role="status" className="sr-only">
-        Đang tải
+        {LOADING_LABEL}
       </span>
       <ul className="flex flex-col divide-y border-t">
         {ROWS.map((row) => (
