@@ -1,7 +1,7 @@
 # 0027. Revenue Excel export: choose the period by type
 
 **Date**: 2026-12-01
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
