@@ -152,7 +152,7 @@ Order follows the project's Tracer Bullet approach (`AGENTS.md`): the first mile
 6. [x] Add `MarkAllReadButton` with its cache edit and toast, and the read again of the lists when the polled count goes up, satisfies **AC-10**, **AC-11**.
 
 **M3: settings**
-7. [ ] Add `getPreferences` and `savePreference`, the `PreferencesPanel` with one switch per item that saves at once, the toasts with the consequence, the rollback on failure, the empty and failure states and the reason for a switch that is off, satisfies **AC-12**, **AC-13**.
+7. [x] Add `getPreferences` and `savePreference`, the `PreferencesPanel` with one switch per item that saves at once, the toasts with the consequence, the rollback on failure, the empty and failure states and the reason for a switch that is off, satisfies **AC-12**, **AC-13**.
 
 **M4: finish**
 8. [ ] Add the stop rules of the bell (the second 403 removes it, a 429 waits), the account menu item for a landlord and an admin, check the header at 320, 390 and 1280 px, add any new colour pair to `scripts/check-contrast.mjs`, run `npm run check` and `npm run build`, and open the five pages as a guest, a renter, a landlord and an admin for hydration warnings, satisfies **AC-3**, **AC-15**, **AC-16**.

@@ -48,6 +48,7 @@ import { MarkAllReadButton } from "./mark-all-read-button";
 import { NotificationList } from "./notification-list";
 import { NotificationTabs } from "./notification-tabs";
 import { NotificationRowsSkeleton } from "./notifications-skeleton";
+import { PreferencesPanel } from "./preferences-panel";
 
 const RESULTS_HEADING_ID = "notifications-heading";
 
@@ -200,7 +201,7 @@ export function NotificationsScreen() {
       <PageHeader title={NOTIFICATIONS_TITLE} />
       <Card>
         <NotificationTabs tab={tab} />
-        {tab === "settings" ? null : renderList()}
+        {tab === "settings" ? <PreferencesPanel /> : renderList()}
       </Card>
     </div>
   );

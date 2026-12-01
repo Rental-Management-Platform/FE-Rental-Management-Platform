@@ -5,6 +5,7 @@ import { tracked, type Track } from "@/features/chat/api/chat-queries";
 import {
   NOTIFICATIONS_PAGE_SIZE,
   getNotifications,
+  getPreferences,
   getUnreadCount,
 } from "./notification-api";
 import { notificationKeys } from "./notification-keys";
@@ -40,6 +41,21 @@ export const unreadCountQuery = (
     staleTime: COUNT_STALE_MS,
     retry: false,
     enabled: notDenied,
+  });
+
+/**
+ * The switches of the settings tab (`GET /me/notification-preferences`, spec 0029, AC-12). The save
+ * of one switch writes its answer (the whole set) here, and reads this again afterwards. Another
+ * device may change a switch at any time, so the default `staleTime` of 0 reads it again whenever
+ * the tab opens.
+ */
+export const preferencesQuery = (
+  api: ApiClient,
+  refreshToken: () => Promise<void>,
+) =>
+  queryOptions({
+    queryKey: notificationKeys.preferences(),
+    queryFn: ({ signal }) => getPreferences(api, refreshToken, signal),
   });
 
 /** Which tab and which page the address asks for. */

@@ -1,4 +1,5 @@
 import {
+  BellIcon,
   FlagIcon,
   HeartIcon,
   LayoutDashboard,
@@ -13,6 +14,7 @@ import { ACCOUNT_PATH } from "@/features/account/access";
 import { LANDLORD_CHAT_BASE, TENANT_CHAT_BASE } from "@/features/chat/access";
 import { FAVORITES_PATH } from "@/features/favorites/access";
 import { MY_REPORTS_PATH } from "@/features/listing-reports/access";
+import { NOTIFICATIONS_PATH } from "@/features/notifications/access";
 import type { AccountType, PermissionKey } from "@/lib/api/types";
 import { homePathOf } from "@/lib/next-path";
 import { PRICING_PATH } from "@/lib/pricing-path";
@@ -86,7 +88,10 @@ export const ADMIN_NAV: readonly NavItem[] = [
 // work area from the public pages (spec 0008, AC-14); the renter has no work area. "Tin nhắn"
 // is the inbox of each side (spec 0012, AC-19): the address is the one `chatBasePath` gives, and
 // the item shows only to someone who may read conversations. The saved listings of a renter are in
-// the main menu (`PUBLIC_NAV`), not here, so the phone sheet does not list them twice.
+// the main menu (`PUBLIC_NAV`), not here, so the phone sheet does not list them twice. "Thông báo"
+// (spec 0029, AC-15) is in the landlord and the admin list only, behind `notification:read`: a
+// renter has no notifications, even when an admin grants the permission, so it is never in the
+// renter list.
 export const ACCOUNT_LINKS: Record<"all" | AccountType, readonly NavItem[]> = {
   all: [
     {
@@ -119,11 +124,25 @@ export const ACCOUNT_LINKS: Record<"all" | AccountType, readonly NavItem[]> = {
       permission: "conversation:read",
     },
     {
+      label: "Thông báo",
+      href: NOTIFICATIONS_PATH,
+      icon: BellIcon,
+      permission: "notification:read",
+    },
+    {
       label: "Báo cáo của tôi",
       href: MY_REPORTS_PATH,
       icon: FlagIcon,
       permission: "report:read",
     },
   ],
-  admin: [{ label: "Quản trị", href: ADMIN_HOME, icon: ShieldCheck }],
+  admin: [
+    { label: "Quản trị", href: ADMIN_HOME, icon: ShieldCheck },
+    {
+      label: "Thông báo",
+      href: NOTIFICATIONS_PATH,
+      icon: BellIcon,
+      permission: "notification:read",
+    },
+  ],
 };

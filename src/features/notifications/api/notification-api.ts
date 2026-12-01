@@ -3,6 +3,8 @@ import { retryAfterRefresh } from "@/lib/api/retry-after-refresh";
 import type {
   AppNotification,
   MarkAllReadResult,
+  NotificationPreferences,
+  NotificationPreferencesPatch,
   Page,
   UnreadCount,
   Uuid,
@@ -61,6 +63,45 @@ export function markAllNotificationsRead(
 ): Promise<MarkAllReadResult> {
   return retryAfterRefresh(
     () => api.post<MarkAllReadResult>("/me/notifications/read-all"),
+    refreshToken,
+  );
+}
+
+/**
+ * `GET /me/notification-preferences` (api-for-frontend.md, 6.46): one item per type that applies to
+ * the caller's account type (a landlord has four, an admin two, a renter that was granted the
+ * permission none), in the server's order, each with a `label` built for display.
+ */
+export function getPreferences(
+  api: ApiClient,
+  refreshToken: () => Promise<void>,
+  signal?: AbortSignal,
+): Promise<NotificationPreferences> {
+  return retryAfterRefresh(
+    () =>
+      api.get<NotificationPreferences>("/me/notification-preferences", {
+        signal,
+      }),
+    refreshToken,
+    signal,
+  );
+}
+
+/**
+ * `PATCH /me/notification-preferences` (api-for-frontend.md, 6.46) with the one switch that was
+ * flipped. It answers 200 with the whole set, as the `GET` does. The body is exactly `items` of
+ * `{ type, enabled }` (a stray field is a 400), and a repeat of the same value is safe. A 400
+ * `NOTIFICATION_TYPE_NOT_APPLICABLE` changes nothing.
+ */
+export function savePreference(
+  api: ApiClient,
+  refreshToken: () => Promise<void>,
+  change: NotificationPreferencesPatch["items"][number],
+): Promise<NotificationPreferences> {
+  const body: NotificationPreferencesPatch = { items: [change] };
+  return retryAfterRefresh(
+    () =>
+      api.patch<NotificationPreferences>("/me/notification-preferences", body),
     refreshToken,
   );
 }
