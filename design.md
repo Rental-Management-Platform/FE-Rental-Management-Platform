@@ -90,7 +90,7 @@ One family, Inter, loaded in `src/app/layout.tsx` as a variable font with the ra
 | Title row to its hairline                                   | 16 px                                         |
 
 - **Who sets the page padding.** A public page sets it on its own root: `mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:px-6 md:py-8`. The workspace shell already pads its `main`, so a landlord or admin page only needs `flex flex-col gap-6`.
-- **`PageHeader`** (`src/components/layout/page-header.tsx`). Props: `title`, `description?`, `breadcrumb?`, `actions?`. It renders the breadcrumb, the page's one `h1`, then the description in `text-base` muted, 8 px apart, and puts `actions` at the right from `md` and under the text on a phone. It stands on the canvas with no card. Sign in is the one page that does not use it.
+- **`PageHeader`** (`src/components/layout/page-header.tsx`). Props: `title`, `description?`, `breadcrumb?`, `actions?`. It renders the breadcrumb, the page's one `h1`, then the description in `text-base` muted, 8 px apart, and puts `actions` at the right from `md` and under the text on a phone. `description` is only for a line of data, such as the address of a listing; it is never a sentence that explains the page (no guidance text, 2026-12-01). It stands on the canvas with no card. Sign in is the one page that does not use it.
 - **Zone maps.** The seven screens at `/dev/ui/screens` are the worked examples of how a page is divided (which parts are zones and which stand on the canvas). Lift the markup from the screen closest to the new page.
 
 ## Figma

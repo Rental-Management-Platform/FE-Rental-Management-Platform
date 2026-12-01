@@ -7,6 +7,8 @@
 
 This spec adds the admin page `/admin/revenue`, read from `GET /orders/revenue`. It shows the money of paid orders for a date range (the last 30 days by day when the page opens), as two total cards, a daily or monthly chart with a text table, and a list by plan. It reuses the range bar, number card, chart, table and failure state built for the landlord and admin overviews, with small additions to the chart and the table. Every amount is labelled a test payment, and one quiet note says the total counts by paid date, so it can differ from the orders screen.
 
+> **Amended 2026-12-01 (no spec of its own, at the engineer's request)**: the page description, the two quiet notes (the paid date note under the totals and the month note under the chart) and the words "(thanh toán thử)" in every zone title, card label, chart name and table caption were removed, under the rule "no guidance text" of `AGENTS.md`. Where an acceptance criterion asks for one of them, it no longer holds. The money is labelled only "Doanh thu".
+
 ## Requirements
 
 Seeded from scope item #26 and refined with the engineer. Contract with the backend: `api-for-frontend.md` section 6.38 (`GET /orders/revenue`) and the notes under it. Patterns to follow: spec 0025 (the admin overview, the range in the address, failures, caching), spec 0024 (the shared pieces in `src/components/stats/`), spec 0004 (zones and item cards on the canvas) and spec 0008 (the tool list, where "Doanh thu" is a `soon` tool of the admin area).
