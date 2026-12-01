@@ -10,9 +10,9 @@ import { isApiError, type ApiError } from "@/lib/api/errors";
  *   carries `order:report`, so the page does not renew the token and does not try again by itself.
  * - `session`: 401 or `ACCOUNT_LOCKED`. The session layer ends the session (spec 0002), so the page
  *   draws no notice of its own.
- * - `other`: network, timeout, 5xx, a 400 (the page offers only the four periods the API accepts,
- *   so the contract moved), and a 200 that was not the file (`INVALID_RESPONSE`). A red alert, and
- *   the button stays for another try.
+ * - `other`: network, timeout, 5xx, a 400 (the page sends only periods the contract allows, so the
+ *   contract moved), and a 200 that was not the file (`INVALID_RESPONSE`). A red alert, and the
+ *   button stays for another try.
  */
 export type ExportFailure =
   | { kind: "rate-limited"; error: ApiError }

@@ -10,45 +10,49 @@ import { useApi } from "@/lib/session/auth-provider";
 import { downloadRevenueExport } from "../api/revenue-export";
 import { classifyExportError, type ExportFailure } from "../export-failure";
 import {
-  DEFAULT_EXPORT_DAYS,
+  DEFAULT_EXPORT_TYPE,
   revenueExportFileName,
-  type RevenueExportDays,
+  seedPeriod,
+  type RevenueExportPeriod,
 } from "../revenue-export";
 import { exportedToast } from "../revenue-text";
 
 /**
- * The Excel download of the revenue page (scope #43): the period of the file, whether a download
- * runs, what a failed one says, and the press that starts it.
+ * The Excel download of the revenue page (scope #43, spec 0027): the period of the file, whether a
+ * download runs, what a failed one says, and the press that starts it.
  *
- * The period is state of its own and never the range of the page, because the file counts the last
- * N days ending today. A press reads the file with the token in memory, checks the answer is the
- * spreadsheet (the client refuses anything else), saves it under `doanh-thu-<days>-ngay-<today>.xlsx`
- * with today in Vietnam, and says so in a toast. Nothing is cached: every press makes a new file. A
- * ref guards the press, because state lags a render behind a fast second one. A download that is
- * running when the person leaves the page is cancelled, so no file appears after they have gone.
+ * The period is state of its own and never the range of the page. It opens on the last 30 days,
+ * worked out from the day in Vietnam when the zone mounts. A press reads the file with the token in
+ * memory, checks the answer is the spreadsheet (the client refuses anything else), saves it under
+ * the name of the period that was sent, and says so in a toast. Nothing is cached: every press makes
+ * a new file. A ref guards the press, because state lags a render behind a fast second one. A
+ * download that is running when the person leaves the page is cancelled, so no file appears after
+ * they have gone.
  */
 export function useRevenueExport() {
   const api = useApi();
-  const [days, setDays] = useState<RevenueExportDays>(DEFAULT_EXPORT_DAYS);
+  const [period, setPeriod] = useState<RevenueExportPeriod>(() =>
+    seedPeriod(DEFAULT_EXPORT_TYPE, todayInVietnam(new Date())),
+  );
   const [failure, setFailure] = useState<ExportFailure | null>(null);
   const inFlight = useRef(false);
   const controller = useRef<AbortController | null>(null);
 
   const read = useMutation({
     mutationFn: ({
-      period,
+      sent,
       signal,
     }: {
-      period: RevenueExportDays;
+      sent: RevenueExportPeriod;
       signal: AbortSignal;
-    }) => downloadRevenueExport(api, period, signal),
+    }) => downloadRevenueExport(api, sent, signal),
   });
 
   useEffect(() => () => controller.current?.abort(), []);
 
   // An old failure says nothing about a period that was not tried.
-  const choose = (next: RevenueExportDays) => {
-    setDays(next);
+  const change = (next: RevenueExportPeriod) => {
+    setPeriod(next);
     setFailure(null);
   };
 
@@ -58,13 +62,11 @@ export function useRevenueExport() {
     setFailure(null);
     const abort = new AbortController();
     controller.current = abort;
+    // The period of this press: the name below is made from it, not from state at save time.
+    const sent = period;
     try {
-      const file = await read.mutateAsync({
-        period: days,
-        signal: abort.signal,
-      });
-      // The name is made when the file arrives, from the clock of the browser in Vietnam time.
-      const name = revenueExportFileName(days, todayInVietnam(new Date()));
+      const file = await read.mutateAsync({ sent, signal: abort.signal });
+      const name = revenueExportFileName(sent);
       saveBlob(file, name);
       toast.success(exportedToast(name));
     } catch (error) {
@@ -76,5 +78,5 @@ export function useRevenueExport() {
     }
   };
 
-  return { days, choose, failure, pending: read.isPending, download };
+  return { period, change, failure, pending: read.isPending, download };
 }
