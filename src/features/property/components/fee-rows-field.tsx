@@ -11,13 +11,7 @@ import {
 } from "react-hook-form";
 import { FormField } from "@/components/form/form-field";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
@@ -116,10 +110,9 @@ export function FeeRowsField({
       aria-describedby={zoneError ? zoneErrorId : undefined}
     >
       <CardHeader className="border-b">
-        <CardTitle id={titleId}>Các khoản phí ngoài tiền thuê</CardTitle>
-        <CardDescription>
-          Không bắt buộc. Mỗi loại phí khai một lần, tối đa {MAX_FEES} khoản.
-        </CardDescription>
+        <CardTitle id={titleId}>
+          Các khoản phí ngoài tiền thuê (không bắt buộc)
+        </CardTitle>
       </CardHeader>
       <CardContent className="gap-5">
         {rows.length === 0 ? (

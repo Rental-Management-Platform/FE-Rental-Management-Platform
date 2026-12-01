@@ -8,8 +8,6 @@ import type { AccountType, AccountTypeView } from "@/lib/api/types";
 import {
   IGNORED_TITLE,
   ignoredText,
-  NOTE,
-  NOTE_TITLE,
   READ_ONLY_NOTE,
   TYPE_NAME,
   ZONE_TITLE,
@@ -28,10 +26,8 @@ import { SaveBar } from "./save-bar";
 const TITLE_ID = "permissions-title";
 
 /**
- * The matrix once the catalog and the three account types are read (scope #24). It says first
- * what a save does, because it is not instant: a token carries a copy of the permissions, so a new
- * list reaches a person who is signed in within 15 minutes, and a person who signs in again has it
- * at once. A person without `account_type:update` sees the matrix and no save bar.
+ * The matrix once the catalog and the three account types are read (scope #24). A person without
+ * `account_type:update` sees the matrix and no save bar.
  *
  * If the server holds a permission that the matrix cannot show (a key that is not in the catalog,
  * or that only an admin may hold), the page says so, because saving would drop it: the API replaces
@@ -84,11 +80,6 @@ export function PermissionEditor({
 
   return (
     <>
-      <Alert variant="info">
-        <InfoIcon aria-hidden="true" />
-        <AlertTitle>{NOTE_TITLE}</AlertTitle>
-        <AlertDescription>{NOTE}</AlertDescription>
-      </Alert>
       {!mayEdit && (
         <Alert>
           <InfoIcon aria-hidden="true" />

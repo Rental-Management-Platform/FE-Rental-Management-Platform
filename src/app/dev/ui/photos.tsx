@@ -3,10 +3,7 @@
 import { useId, type ReactNode } from "react";
 import { toast } from "sonner";
 import { PhotoTile } from "@/features/listing/components/photo-tile";
-import {
-  COVER_HELP,
-  LAST_PHOTO_HELP,
-} from "@/features/listing/schemas/photo-rules";
+import { LAST_PHOTO_HELP } from "@/features/listing/schemas/photo-rules";
 import { Labeled, Section } from "./section";
 
 // A stand-in photo drawn in code, so the gallery makes no network call and ships no image file.
@@ -75,7 +72,6 @@ function SavedPhotos() {
               />
             ))}
           </ul>
-          <p className="text-sm text-muted-foreground">{COVER_HELP}</p>
         </Labeled>
 
         <Labeled label='kind="saved" · chỉ còn một ảnh, nút xóa tắt có lý do'>

@@ -139,11 +139,7 @@ export async function Results({
       ) : result.total === 0 && (keyword || filters) ? (
         <NoMatchState search={search} />
       ) : result.total === 0 ? (
-        <EmptyState
-          icon={HouseIcon}
-          title="Chưa có tin nào được đăng"
-          description="Hãy quay lại sau, chủ trọ sẽ sớm đăng tin mới."
-        />
+        <EmptyState icon={HouseIcon} title="Chưa có tin nào được đăng" />
       ) : (
         <>
           <EmptyState

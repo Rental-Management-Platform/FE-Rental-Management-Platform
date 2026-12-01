@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import {
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form";
 
 export const metadata: Metadata = {
@@ -22,10 +17,6 @@ export default function ForgotPasswordPage() {
         <CardTitle>
           <h1>Quên mật khẩu</h1>
         </CardTitle>
-        <CardDescription>
-          Nhập email đã đăng ký. Chúng tôi sẽ gửi liên kết để bạn đặt mật khẩu
-          mới.
-        </CardDescription>
       </CardHeader>
       <CardContent>
         <ForgotPasswordForm />

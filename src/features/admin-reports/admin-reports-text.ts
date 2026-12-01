@@ -8,10 +8,6 @@ import { formatCount } from "@/lib/format";
 
 export const ADMIN_REPORTS_TITLE = "Báo cáo tin";
 
-/** The reminder the scope asks for: a report only records, it never hides the listing. */
-export const ADMIN_REPORTS_DESCRIPTION =
-  "Báo cáo của người dùng về tin không phù hợp. Đóng báo cáo bằng “Đã xử lý” hoặc “Bác bỏ” kèm lý do. Đóng báo cáo không ẩn tin: muốn ẩn tin, hãy vào Kiểm duyệt tin trước.";
-
 export const ADMIN_REPORTS_FORBIDDEN_MESSAGE =
   "Bạn không có quyền xử lý báo cáo tin.";
 
@@ -103,9 +99,6 @@ export const removeFilterName = (chip: string) => `Bỏ lọc ${chip}`;
 
 export const NO_REPORTS_TITLE = "Chưa có báo cáo nào";
 
-export const NO_REPORTS_DESCRIPTION =
-  "Khi người dùng báo một tin không phù hợp, báo cáo sẽ hiện ở đây.";
-
 export const NO_MATCH_TITLE = "Không có báo cáo nào khớp";
 
 export const PAGE_EMPTY_TITLE = "Trang này không có báo cáo";
@@ -189,10 +182,6 @@ export const LISTING_ZONE_TITLE = "Tin bị báo";
 export const RESULT_ZONE_TITLE = "Kết quả xử lý";
 
 export const ACTIONS_ZONE_TITLE = "Xử lý báo cáo";
-
-/** Said once beside the two buttons: closing records, hiding is a separate step. */
-export const CLOSE_REMINDER =
-  "Đóng báo cáo không ẩn tin. Muốn ẩn tin, hãy vào Kiểm duyệt tin trước, rồi quay lại đóng báo cáo.";
 
 export const REASON_LABEL = "Lý do báo";
 

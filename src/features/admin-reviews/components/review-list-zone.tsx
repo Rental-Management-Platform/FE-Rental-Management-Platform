@@ -31,8 +31,6 @@ export interface ReviewListWords {
   heading: (total: number) => string;
   /** The title of the error when the first read fails. */
   failedTitle: string;
-  /** The line of the empty state when nothing is filtered and there is no review at all. */
-  noneDescription: string;
 }
 
 /**
@@ -134,11 +132,7 @@ export function ReviewListZone<Row extends { id: string }>({
             }
           />
         ) : (
-          <EmptyState
-            icon={StarIcon}
-            title={NO_REVIEWS_TITLE}
-            description={words.noneDescription}
-          />
+          <EmptyState icon={StarIcon} title={NO_REVIEWS_TITLE} />
         )
       ) : data.items.length === 0 ? (
         pastTheEnd ? (

@@ -36,9 +36,6 @@ export function AccountDetails({ profile }: { profile: Profile }) {
             </dd>
           </div>
         </dl>
-        <p className="text-sm text-muted-foreground">
-          Email và loại tài khoản không đổi được.
-        </p>
       </CardContent>
     </Card>
   );

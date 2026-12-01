@@ -6,9 +6,6 @@ import { formatCount } from "@/lib/format";
 
 export const ADMIN_CATALOG_TITLE = "Danh mục";
 
-export const ADMIN_CATALOG_DESCRIPTION =
-  "Phường, xã, đặc khu và tiện ích mà chủ trọ chọn khi tạo nhà trọ. Mã và khóa chỉ nhập lúc thêm, sau đó chỉ đổi được tên.";
-
 export const ADMIN_CATALOG_FORBIDDEN_MESSAGE =
   "Bạn không có quyền xem danh mục.";
 
@@ -31,9 +28,6 @@ export const ADD_WARD = "Thêm phường, xã";
 export const WARDS_FAILED_TITLE = "Không tải được danh sách phường, xã";
 
 export const NO_WARDS_TITLE = "Chưa có phường, xã nào";
-
-export const NO_WARDS_DESCRIPTION =
-  "Chủ trọ chưa có gì để chọn khi nhập địa chỉ. Thêm phường, xã đầu tiên.";
 
 export const SEARCH_LABEL = "Tìm theo tên hoặc mã";
 
@@ -121,9 +115,6 @@ export const ADD_AMENITY = "Thêm tiện ích";
 export const AMENITIES_FAILED_TITLE = "Không tải được danh sách tiện ích";
 
 export const NO_AMENITIES_TITLE = "Chưa có tiện ích nào";
-
-export const NO_AMENITIES_DESCRIPTION =
-  "Chủ trọ chưa có tiện ích nào để chọn. Thêm tiện ích đầu tiên.";
 
 export const amenitiesHeading = (total: number) =>
   `${formatCount(total)} tiện ích`;

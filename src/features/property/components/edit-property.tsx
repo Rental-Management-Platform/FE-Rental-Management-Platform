@@ -9,7 +9,6 @@ import { ErrorState } from "@/components/states/error-state";
 import { ForbiddenState } from "@/components/states/forbidden-state";
 import { LoadingState } from "@/components/states/loading-state";
 import { NotFoundState } from "@/components/states/not-found-state";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useApi, useSession } from "@/lib/session/auth-provider";
 import { can } from "@/lib/session/can";
 import {
@@ -19,12 +18,6 @@ import {
 } from "../api/property-detail";
 import { MY_PROPERTIES_PATH } from "../property-list";
 import { EditPropertyForm } from "./edit-property-form";
-
-const TIPS = [
-  "Tên, địa chỉ, phí và tiện ích của nhà trọ hiện ở mọi tin đăng của nhà trọ này.",
-  "Đổi phường thì vị trí đã ghim phải nằm trong phường mới, nếu không ghim bị bỏ và bạn ghim lại.",
-  "Chỉ những ô bạn đổi mới được lưu. Nhà trọ không đổi gì thì không có gì được gửi đi.",
-] as const;
 
 // The edit property page. It reads the property first and shows one of four things: the loading
 // skeleton, a page level state (not found, not mine, no permission), the error, or the form. It
@@ -112,36 +105,15 @@ export function EditProperty() {
         }
         title="Sửa nhà trọ"
         description={
-          <>
-            <p>Thay đổi áp dụng cho mọi tin của nhà trọ này.</p>
-            {data && (
-              <p className="mt-1 text-sm break-words">
-                Đang sửa:{" "}
-                <span className="font-medium text-foreground">{data.name}</span>
-              </p>
-            )}
-          </>
+          data && (
+            <p className="text-sm break-words">
+              Đang sửa:{" "}
+              <span className="font-medium text-foreground">{data.name}</span>
+            </p>
+          )
         }
       />
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="flex min-w-0 flex-col gap-6">{renderMain()}</div>
-        <aside aria-label="Gợi ý sửa nhà trọ">
-          <Card>
-            <CardHeader>
-              <CardTitle>
-                <h2 className="text-base">Lưu ý khi sửa nhà trọ</h2>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="flex list-disc flex-col gap-2 pl-5 text-sm">
-                {TIPS.map((tip) => (
-                  <li key={tip}>{tip}</li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        </aside>
-      </div>
+      <div className="flex min-w-0 flex-col gap-6">{renderMain()}</div>
     </div>
   );
 }

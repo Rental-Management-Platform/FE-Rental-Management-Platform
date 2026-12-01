@@ -18,7 +18,6 @@ import {
 } from "../revenue-chart-metrics";
 import {
   CHART_TABS_LABEL,
-  MONTH_NOTE,
   OPEN_TABLE_LABEL,
   TOTAL_ROW_LABEL,
   chartLabel,
@@ -91,9 +90,6 @@ export function RevenueChartZone({ shown }: { shown: ShownRevenue }) {
           </TabsContent>
         ))}
       </Tabs>
-      {view.groupBy === "month" && (
-        <p className="text-sm text-muted-foreground">{MONTH_NOTE}</p>
-      )}
       <div className="flex flex-col gap-3">
         <div>
           <Button

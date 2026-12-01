@@ -41,11 +41,9 @@ import {
 import {
   BUY_PLAN,
   cancelSubject,
-  NO_ORDERS_DESCRIPTION,
   NO_ORDERS_IN_FILTER_TITLE,
   NO_ORDERS_TITLE,
   ORDERS_CRUMB,
-  ORDERS_DESCRIPTION,
   ORDERS_FAILED_TITLE,
   ORDERS_FORBIDDEN_MESSAGE,
   ORDERS_PAGE_EMPTY_TITLE,
@@ -214,7 +212,6 @@ export function OrdersPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title={ORDERS_CRUMB}
-        description={ORDERS_DESCRIPTION}
         actions={
           canBuyPlans(session) ? (
             <Button asChild size="lg">
@@ -265,7 +262,6 @@ function NoOrders({ filter }: { filter: OrderFilter }) {
       <EmptyState
         icon={ReceiptTextIcon}
         title={NO_ORDERS_TITLE}
-        description={NO_ORDERS_DESCRIPTION}
         action={
           <Button asChild size="lg">
             <Link href={PRICING_PATH}>{PRICING_LINK}</Link>

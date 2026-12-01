@@ -1,11 +1,10 @@
 import { LOADING_TEXT } from "@/components/stats/stats-text";
 import { Skeleton } from "@/components/ui/skeleton";
 
-// The two groups of number cards: four registration numbers, then seven interest numbers. The
-// second group has a quiet line under its heading, so its heading block is taller.
+// The two groups of number cards: four registration numbers, then seven interest numbers.
 const CARD_GROUPS = [
-  { cards: [0, 1, 2, 3], note: false },
-  { cards: [0, 1, 2, 3, 4, 5, 6], note: true },
+  [0, 1, 2, 3],
+  [0, 1, 2, 3, 4, 5, 6],
 ];
 
 // The heights are those of the drawn blocks (measured from 320 to 1280 px), so the page does not
@@ -44,12 +43,9 @@ export function BelowBarSkeleton() {
       <span role="status" className="sr-only">
         {LOADING_TEXT}
       </span>
-      {CARD_GROUPS.map(({ cards, note }, group) => (
+      {CARD_GROUPS.map((cards, group) => (
         <div key={group} className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1">
-            <Skeleton className="h-6 w-44 rounded-md" />
-            {note && <Skeleton className="h-5 w-full max-w-md rounded-md" />}
-          </div>
+          <Skeleton className="h-6 w-44 rounded-md" />
           <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {cards.map((card) => (
               <li key={card} className="min-w-0">

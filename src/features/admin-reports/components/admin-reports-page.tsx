@@ -23,13 +23,11 @@ import { can } from "@/lib/session/can";
 import { cn } from "@/lib/utils";
 import { ADMIN_REPORTS_PATH, RESULTS_HEADING_ID } from "../admin-reports-path";
 import {
-  ADMIN_REPORTS_DESCRIPTION,
   ADMIN_REPORTS_FAILED_TITLE,
   ADMIN_REPORTS_FORBIDDEN_MESSAGE,
   ADMIN_REPORTS_TITLE,
   CLEAR_FILTERS,
   NO_MATCH_TITLE,
-  NO_REPORTS_DESCRIPTION,
   NO_REPORTS_TITLE,
   PAGE_EMPTY_TITLE,
   VIEW_LAST_PAGE,
@@ -197,10 +195,7 @@ export function AdminReportsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title={ADMIN_REPORTS_TITLE}
-        description={ADMIN_REPORTS_DESCRIPTION}
-      />
+      <PageHeader title={ADMIN_REPORTS_TITLE} />
       <ReportFilterBar filters={filters} firstRow={data?.items[0]} />
       <Card>
         <ReportStatusTabs filters={filters} />
@@ -236,13 +231,7 @@ export function AdminReportsSkeleton() {
 // nothing matched and offers the way back.
 function NoReports({ filters }: { filters: ReportFilters }) {
   if (!hasFilters(filters)) {
-    return (
-      <EmptyState
-        icon={FlagIcon}
-        title={NO_REPORTS_TITLE}
-        description={NO_REPORTS_DESCRIPTION}
-      />
-    );
+    return <EmptyState icon={FlagIcon} title={NO_REPORTS_TITLE} />;
   }
   return (
     <EmptyState

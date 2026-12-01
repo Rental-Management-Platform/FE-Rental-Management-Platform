@@ -23,7 +23,6 @@ import {
   amenityDeletedToast,
   amenityEditDescription,
   amenityEditTitle,
-  NO_AMENITIES_DESCRIPTION,
   NO_AMENITIES_TITLE,
 } from "../admin-catalog-text";
 import { adminAmenitiesQuery } from "../api/catalog";
@@ -91,13 +90,7 @@ export function AmenitiesZone() {
       );
     }
     if (data.length === 0) {
-      return (
-        <EmptyState
-          icon={SparklesIcon}
-          title={NO_AMENITIES_TITLE}
-          description={NO_AMENITIES_DESCRIPTION}
-        />
-      );
+      return <EmptyState icon={SparklesIcon} title={NO_AMENITIES_TITLE} />;
     }
     const list = {
       rows: data,

@@ -45,10 +45,7 @@ export function SavedScreen() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="Tin đã lưu"
-        description="Những tin bạn đã lưu, tin lưu gần đây nhất nằm trên cùng."
-      />
+      <PageHeader title="Tin đã lưu" />
 
       {data === undefined && query.isError && (
         <SavedFailure
@@ -159,7 +156,6 @@ export function SavedEmpty() {
     <EmptyState
       icon={HeartIcon}
       title="Bạn chưa lưu tin nào"
-      description="Bấm hình trái tim ở một tin để lưu lại, rồi xem lại ở đây."
       action={
         <Button asChild size="lg">
           <Link href="/">Tìm trọ</Link>

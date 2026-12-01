@@ -5,7 +5,7 @@ import { MembershipSection } from "@/features/pricing/components/membership-sect
 import { PlansSkeleton } from "@/features/pricing/components/plans-skeleton";
 import { PricingScreen } from "@/features/pricing/components/pricing-screen";
 import { PRICING_METADATA } from "@/features/pricing/metadata";
-import { PRICING_DESCRIPTION, PRICING_TITLE } from "@/features/pricing/text";
+import { PRICING_TITLE } from "@/features/pricing/text";
 
 // The head is fixed copy, so it is a plain export and reads no API.
 export const metadata = PRICING_METADATA;
@@ -17,7 +17,7 @@ export const metadata = PRICING_METADATA;
 export default function PricingPage() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
-      <PageHeader title={PRICING_TITLE} description={PRICING_DESCRIPTION} />
+      <PageHeader title={PRICING_TITLE} />
       {/* The status strip of a landlord reads the session and a query clock in the browser, so it
           sits in its own boundary and the server HTML holds nothing for it. */}
       <Suspense fallback={null}>

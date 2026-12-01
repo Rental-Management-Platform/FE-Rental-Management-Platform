@@ -10,14 +10,9 @@ import { formatCount } from "@/lib/format";
 import type { ChartMetric } from "./chart-metrics";
 
 export const STATS_TITLE = "Tổng quan";
-export const STATS_DESCRIPTION =
-  "Lượt xem, lượt lưu, người theo dõi và tin nhắn của tin đăng của bạn, so với kỳ trước.";
 
 export const FORBIDDEN_MESSAGE =
   "Tài khoản của bạn chưa có quyền xem thống kê. Hãy liên hệ quản trị viên.";
-
-/** Views by day only exist since the day the backend began to write them (api-for-frontend.md, 6.42). */
-export const VIEWS_SINCE_NOTE = "Lượt xem theo ngày tính từ 16/11/2026.";
 
 /** The badge of a top listing that guests cannot see, from its `status`; `null` when it is public. */
 export function topListingBadge({
@@ -68,9 +63,7 @@ export const listingsTotalLine = (total: number) =>
 
 export const RATINGS_ZONE_TITLE = "Đánh giá";
 export const LANDLORD_RATING_TITLE = "Điểm của bạn";
-export const LANDLORD_RATING_NOTE = "Đánh giá trên hồ sơ của bạn";
 export const ROOMS_RATING_TITLE = "Điểm của các phòng";
-export const ROOMS_RATING_NOTE = "Đánh giá trên các tin của bạn";
 export const NO_RATING_TEXT = "Chưa có đánh giá";
 export const NEW_REVIEWS_LABEL = "Đánh giá mới";
 
@@ -98,8 +91,6 @@ export const PAID_ORDERS_LABEL = "Đơn đã trả";
 export const ORDER_HISTORY_LABEL = "Xem lịch sử đơn";
 
 export const EMPTY_TITLE = "Bạn chưa có tin nào";
-export const EMPTY_DESCRIPTION =
-  "Thêm nhà trọ rồi đăng tin đầu tiên để xem lượt xem, lượt lưu và tin nhắn ở đây.";
 export const ADD_PROPERTY_LABEL = "Thêm nhà trọ";
 export const POST_LISTING_LABEL = "Đăng tin";
 

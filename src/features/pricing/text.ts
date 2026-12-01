@@ -5,9 +5,6 @@ import { formatMoney } from "@/lib/format";
 
 export const PRICING_TITLE = "Bảng giá gói đăng tin";
 
-export const PRICING_DESCRIPTION =
-  "Chọn gói theo số tin bạn cần hiện cùng lúc. Giá tính cho một kỳ, và thanh toán chỉ là thanh toán thử.";
-
 /** The description of the page for search engines and link cards. No plan data in it. */
 export const PRICING_META_DESCRIPTION =
   "Xem các gói đăng tin của Mái Hiên: giá một kỳ, số tin hiện cùng lúc và số ngày mỗi kỳ. Thanh toán chỉ là thanh toán thử.";
@@ -71,7 +68,3 @@ export const pendingOrderMessage = (order: {
 
 // The words of this link live with the order feature, which owns the order page and the history.
 export { CONTINUE_PAYMENT } from "@/features/order/order-text";
-
-/** For a renter, an admin, or a landlord without `order:create`: no button, and this line. */
-export const NOT_A_BUYER_NOTE =
-  "Chỉ chủ trọ mới mua được gói, nên tài khoản này không có nút mua.";

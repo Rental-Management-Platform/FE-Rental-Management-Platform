@@ -25,7 +25,6 @@ import { MY_LISTINGS_PATH } from "../listing-filter";
 import { EditListingForm } from "./edit-listing-form";
 import { ListingPhotos } from "./listing-photos";
 import { ListingStatusBadge } from "./listing-status-badge";
-import { ListingTips } from "./listing-tips";
 
 // Text until #9 ships the public page: the path a guest will open, from the latest answer.
 const publicPath = ({ slug, code }: OwnerListingDetail) => `/${slug}-${code}`;
@@ -117,17 +116,14 @@ export function EditListing() {
         }
         title="Sửa tin"
         description={
-          <>
-            <p>Chỉ những ô bạn đổi sẽ được lưu.</p>
-            {data && (
-              <p className="mt-1 text-sm break-all">
-                Đường dẫn công khai:{" "}
-                <span className="font-medium text-foreground">
-                  {publicPath(data)}
-                </span>
-              </p>
-            )}
-          </>
+          data && (
+            <p className="text-sm break-all">
+              Đường dẫn công khai:{" "}
+              <span className="font-medium text-foreground">
+                {publicPath(data)}
+              </span>
+            </p>
+          )
         }
         actions={
           data && (
@@ -149,10 +145,7 @@ export function EditListing() {
           </AlertDescription>
         </Alert>
       )}
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        {renderMain()}
-        <ListingTips />
-      </div>
+      {renderMain()}
     </div>
   );
 }

@@ -48,9 +48,6 @@ export function LandlordNumbers({ landlordId }: { landlordId: string }) {
             publicListingCount={profile.data.publicListingCount}
             totalViewCount={profile.data.totalViewCount}
           />
-          <p className="text-sm text-muted-foreground">
-            Đây là các số khách thấy ở trang công khai của bạn.
-          </p>
         </>
       );
     }

@@ -115,10 +115,6 @@ export function ChangePasswordForm() {
               )}
             </FormField>
           </FieldGroup>
-          <p className="text-sm text-muted-foreground">
-            Bạn vẫn đăng nhập trên thiết bị này. Các thiết bị khác đang dùng tài
-            khoản này sẽ phải đăng nhập lại.
-          </p>
           <FailureNotice
             failure={failure}
             message={errors.root?.server?.message}

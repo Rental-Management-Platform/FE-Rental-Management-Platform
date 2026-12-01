@@ -25,7 +25,6 @@ export default function NewPropertyPage() {
           />
         }
         title="Thêm nhà trọ"
-        description="Nhà trọ giữ địa chỉ của các phòng bạn cho thuê. Tạo một lần, rồi đăng nhiều tin vào đó."
       />
       <PropertyCreate />
     </div>

@@ -10,8 +10,6 @@ import { parsePageParam } from "@/features/listing-search/schemas/search-params"
 import { useSession } from "@/lib/session/auth-provider";
 import { can } from "@/lib/session/can";
 import {
-  ADMIN_LANDLORD_REVIEWS_DESCRIPTION,
-  ADMIN_LISTING_REVIEWS_DESCRIPTION,
   ADMIN_REVIEWS_FORBIDDEN_MESSAGE,
   ADMIN_REVIEWS_TITLE,
 } from "../admin-reviews-text";
@@ -45,14 +43,7 @@ export function AdminReviewsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title={ADMIN_REVIEWS_TITLE}
-        description={
-          filters.tab === "listing"
-            ? ADMIN_LISTING_REVIEWS_DESCRIPTION
-            : ADMIN_LANDLORD_REVIEWS_DESCRIPTION
-        }
-      />
+      <PageHeader title={ADMIN_REVIEWS_TITLE} />
       <ReviewTabs filters={filters} />
       {filters.tab === "listing" ? (
         <ListingReviewsZone filters={filters} page={page} />

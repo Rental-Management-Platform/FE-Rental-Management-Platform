@@ -5,11 +5,7 @@ import type { AdminOverview } from "@/lib/api/types";
 import { FOCUS_RING } from "@/lib/focus-ring";
 import { formatCount } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import {
-  ALL_CLEAR_TEXT,
-  NONE_TEXT,
-  TO_HANDLE_TITLE,
-} from "../admin-stats-text";
+import { NONE_TEXT, TO_HANDLE_TITLE } from "../admin-stats-text";
 import { toHandleRows, type ToHandleRow } from "../to-handle";
 import type { SessionState } from "@/lib/session/create-session";
 
@@ -46,9 +42,9 @@ function RowBody({ row }: { row: ToHandleRow }) {
 /**
  * The zone "Cần xử lý" (spec 0025, AC-5): what admins hid and may want to look at again, from
  * `toHandle`. A count above 0 is a link to the matching moderation list already filtered to hidden
- * by admin (only when the session holds that tool's permission), a 0 is a muted "Không có" with no
- * link, and when all three are 0 it says so. These are numbers of the moment: no arrow, no period
- * before, and they do not change with the range.
+ * by admin (only when the session holds that tool's permission), and a 0 is a muted "Không có" with
+ * no link. These are numbers of the moment: no arrow, no period before, and they do not change
+ * with the range.
  */
 export function ToHandleStrip({
   toHandle,
@@ -58,7 +54,6 @@ export function ToHandleStrip({
   session: SessionState;
 }) {
   const rows = toHandleRows(toHandle, session);
-  const allClear = rows.every((row) => row.count === 0);
 
   return (
     <StatsZone title={TO_HANDLE_TITLE}>
@@ -84,9 +79,6 @@ export function ToHandleStrip({
           </li>
         ))}
       </ul>
-      {allClear && (
-        <p className="text-sm text-muted-foreground">{ALL_CLEAR_TEXT}</p>
-      )}
     </StatsZone>
   );
 }

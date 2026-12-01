@@ -94,10 +94,6 @@ export function ForgotPasswordForm() {
           <AlertTitle>Yêu cầu đã được nhận</AlertTitle>
           <AlertDescription>{sentMessage}</AlertDescription>
         </Alert>
-        <p className="text-sm text-muted-foreground">
-          Liên kết chỉ dùng được một lần và hết hạn sau 30 phút. Nếu bạn gửi
-          lại, chỉ liên kết mới nhất còn dùng được.
-        </p>
         <Button type="button" variant="outline" size="lg" onClick={askAgain}>
           Gửi lại hoặc đổi email
         </Button>

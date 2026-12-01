@@ -23,14 +23,11 @@ import { can } from "@/lib/session/can";
 import { cn } from "@/lib/utils";
 import { ADMIN_USERS_PATH, RESULTS_HEADING_ID } from "../admin-users-path";
 import {
-  ADMIN_USERS_DESCRIPTION,
   ADMIN_USERS_FAILED_TITLE,
   ADMIN_USERS_FORBIDDEN_MESSAGE,
   ADMIN_USERS_TITLE,
   CLEAR_FILTERS,
-  NO_MATCH_ACCENT,
   NO_MATCH_TITLE,
-  NO_USERS_DESCRIPTION,
   NO_USERS_TITLE,
   PAGE_EMPTY_TITLE,
   VIEW_LAST_PAGE,
@@ -217,10 +214,7 @@ export function AdminUsersPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title={ADMIN_USERS_TITLE}
-        description={ADMIN_USERS_DESCRIPTION}
-      />
+      <PageHeader title={ADMIN_USERS_TITLE} />
       <UserFilterBar filters={filters} />
       <Card>{renderBody()}</Card>
 
@@ -264,19 +258,12 @@ export function AdminUsersSkeleton() {
 // alone says nothing matched and offers the same way back.
 function NoUsers({ filters }: { filters: UserFilters }) {
   if (!hasFilters(filters)) {
-    return (
-      <EmptyState
-        icon={UsersRoundIcon}
-        title={NO_USERS_TITLE}
-        description={NO_USERS_DESCRIPTION}
-      />
-    );
+    return <EmptyState icon={UsersRoundIcon} title={NO_USERS_TITLE} />;
   }
   return (
     <EmptyState
       icon={UsersRoundIcon}
       title={NO_MATCH_TITLE}
-      description={filters.q === "" ? undefined : NO_MATCH_ACCENT}
       action={
         <Button asChild variant="outline" size="lg">
           <Link href={ADMIN_USERS_PATH}>{CLEAR_FILTERS}</Link>

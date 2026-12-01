@@ -22,11 +22,9 @@ import { useCountdown } from "@/lib/use-countdown";
 import { useReturnFocus } from "@/lib/use-return-focus";
 import {
   ADD_PLAN,
-  ADMIN_PLANS_DESCRIPTION,
   ADMIN_PLANS_FORBIDDEN_MESSAGE,
   ADMIN_PLANS_TITLE,
   GONE_TOAST,
-  NO_PLANS_DESCRIPTION,
   NO_PLANS_TITLE,
   PLANS_FAILED_TITLE,
   PLANS_TITLE,
@@ -145,7 +143,6 @@ export function AdminPlansPage() {
         <EmptyState
           icon={TagsIcon}
           title={NO_PLANS_TITLE}
-          description={NO_PLANS_DESCRIPTION}
           action={
             mayCreate ? (
               <Button type="button" size="lg" onClick={openCreate}>
@@ -184,7 +181,6 @@ export function AdminPlansPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title={ADMIN_PLANS_TITLE}
-        description={ADMIN_PLANS_DESCRIPTION}
         actions={
           mayCreate ? (
             <Button type="button" size="lg" onClick={openCreate}>

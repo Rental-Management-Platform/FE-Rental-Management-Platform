@@ -18,7 +18,6 @@ import { useReturnFocus } from "@/lib/use-return-focus";
 import {
   ADD_WARD,
   CLEAR_SEARCH,
-  NO_WARDS_DESCRIPTION,
   NO_WARDS_TITLE,
   noMatchTitle,
   SEARCH_LABEL,
@@ -115,13 +114,7 @@ export function WardsZone() {
       );
     }
     if (wards.length === 0) {
-      return (
-        <EmptyState
-          icon={MapPinnedIcon}
-          title={NO_WARDS_TITLE}
-          description={NO_WARDS_DESCRIPTION}
-        />
-      );
+      return <EmptyState icon={MapPinnedIcon} title={NO_WARDS_TITLE} />;
     }
     if (shown.length === 0) {
       return (

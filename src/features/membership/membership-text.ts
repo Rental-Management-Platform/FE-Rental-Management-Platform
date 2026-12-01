@@ -21,12 +21,6 @@ export interface StripNotice {
   action: WayOut | null;
 }
 
-/**
- * What to do when the limit is reached. The strip says it when there is no room, and the notice
- * of a refused "Hiện" says it after `LISTING_QUOTA_REACHED` (spec 0020, AC-3 and AC-8).
- */
-export const QUOTA_HINT = "Hãy ẩn hoặc xóa bớt một tin, hoặc mua gói lớn hơn.";
-
 const showing = ({ visibleCount, listingLimit }: Membership) =>
   `đang hiện ${formatCount(visibleCount)} trên ${formatCount(listingLimit)} tin`;
 
@@ -34,7 +28,7 @@ const sameMoment = (a: string, b: string) =>
   new Date(a).getTime() === new Date(b).getTime();
 
 // A trial or a plan: `info` while there is room. With no room left, or listings cut back over
-// the limit, it is a `warning` that says how many guests cannot see and what can be done.
+// the limit, it is a `warning` that says how many guests cannot see and offers the way out.
 const withLimit = (membership: Membership, headline: string): StripNotice => {
   const { remaining, overLimitCount } = membership;
   if (remaining !== 0 && overLimitCount <= 0) {
@@ -49,7 +43,6 @@ const withLimit = (membership: Membership, headline: string): StripNotice => {
             `${formatCount(overLimitCount)} tin đang bị ẩn bớt khỏi khách vì vượt hạn mức`,
           ]
         : []),
-      QUOTA_HINT,
     ],
     action: "pricing",
   };

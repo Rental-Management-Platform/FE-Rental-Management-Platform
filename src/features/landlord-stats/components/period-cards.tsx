@@ -1,18 +1,16 @@
-import { useId, type ReactNode } from "react";
+import { useId } from "react";
 import { describeChange } from "@/components/stats/describe-change";
 import { MetricCard } from "@/components/stats/metric-card";
 import { previousLine } from "@/components/stats/stats-text";
 import type { Metric, Statistics } from "@/lib/api/types";
 import { formatCount } from "@/lib/format";
-import { totalLine, VIEWS_SINCE_NOTE } from "../landlord-stats-text";
+import { totalLine } from "../landlord-stats-text";
 
 interface Card {
   label: string;
   metric: Metric;
   /** The number since the start, which has no period before and so no arrow. */
   total: number;
-  /** One more quiet line, when the number needs a warning. */
-  note?: ReactNode;
 }
 
 // The four number cards in screen order (spec 0024, AC-6). Every number is a field of the answer.
@@ -21,7 +19,6 @@ const cardsOf = ({ views, interest, chat }: Statistics): Card[] => [
     label: "Lượt xem",
     metric: views.inRange,
     total: views.allTime,
-    note: VIEWS_SINCE_NOTE,
   },
   {
     label: "Lượt lưu mới",
@@ -54,7 +51,7 @@ export function PeriodCards({ statistics }: { statistics: Statistics }) {
         Số liệu trong khoảng đã chọn
       </h2>
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {cardsOf(statistics).map(({ label, metric, total, note }) => (
+        {cardsOf(statistics).map(({ label, metric, total }) => (
           <li key={label} className="min-w-0">
             <MetricCard
               label={label}
@@ -63,7 +60,6 @@ export function PeriodCards({ statistics }: { statistics: Statistics }) {
               lines={[
                 previousLine(formatCount(metric.previous)),
                 totalLine(formatCount(total)),
-                ...(note === undefined ? [] : [note]),
               ]}
             />
           </li>

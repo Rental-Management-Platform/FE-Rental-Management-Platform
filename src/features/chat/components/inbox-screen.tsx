@@ -20,11 +20,6 @@ import { useInbox } from "../hooks/use-inbox";
 import { parseInboxPage } from "../schemas/inbox-params";
 import { InboxRow } from "./inbox-row";
 
-const DESCRIPTION: Record<"tenant" | "landlord", string> = {
-  tenant: "Các cuộc trò chuyện của bạn với chủ trọ.",
-  landlord: "Trả lời những người tìm trọ đã nhắn cho bạn.",
-};
-
 interface InboxScreenProps {
   /** The inbox of this side: `/tin-nhan` or `/landlord/tin-nhan`. Every link is built from it. */
   basePath: string;
@@ -53,7 +48,7 @@ export function InboxScreen({ basePath }: InboxScreenProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Tin nhắn" description={DESCRIPTION[side]} />
+      <PageHeader title="Tin nhắn" />
 
       {inbox.data === undefined && inbox.isError && (
         <InboxFailure
@@ -140,16 +135,11 @@ export function InboxSkeleton() {
 // Nothing here yet. The words differ: a renter starts a conversation, a landlord waits for one.
 export function InboxEmpty({ side }: { side: "tenant" | "landlord" }) {
   return side === "landlord" ? (
-    <EmptyState
-      icon={MessagesSquareIcon}
-      title="Chưa có ai nhắn cho bạn"
-      description="Khi có người tìm trọ nhắn về tin của bạn, cuộc trò chuyện sẽ hiện ở đây."
-    />
+    <EmptyState icon={MessagesSquareIcon} title="Chưa có ai nhắn cho bạn" />
   ) : (
     <EmptyState
       icon={MessagesSquareIcon}
       title="Bạn chưa nhắn cho chủ trọ nào"
-      description="Mở một tin và bấm “Nhắn cho chủ trọ” để hỏi về phòng bạn quan tâm."
       action={
         <Button asChild size="lg">
           <Link href="/">Tìm trọ</Link>

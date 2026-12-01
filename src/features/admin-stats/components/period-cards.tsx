@@ -5,24 +5,18 @@ import { previousLine } from "@/components/stats/stats-text";
 import type { AdminOverview, Metric } from "@/lib/api/types";
 import { formatCount } from "@/lib/format";
 import {
-  ENGAGEMENT_GROUP_NOTE,
   ENGAGEMENT_GROUP_TITLE,
   REGISTRATION_GROUP_TITLE,
-  VIEWS_SINCE_NOTE,
 } from "../admin-stats-text";
 
 interface Card {
   label: string;
   metric: (overview: AdminOverview) => Metric;
-  /** One more quiet line, when the number needs a warning. */
-  note?: string;
 }
 
 interface CardGroup {
   /** The `h2` of the group. */
   title: string;
-  /** A quiet line under the heading, for the whole group. */
-  note?: string;
   cards: readonly Card[];
 }
 
@@ -50,12 +44,10 @@ const GROUPS: readonly CardGroup[] = [
   },
   {
     title: ENGAGEMENT_GROUP_TITLE,
-    note: ENGAGEMENT_GROUP_NOTE,
     cards: [
       {
         label: "Lượt xem",
         metric: ({ engagement }) => engagement.views,
-        note: VIEWS_SINCE_NOTE,
       },
       {
         label: "Cuộc trò chuyện mới",
@@ -95,16 +87,11 @@ function CardGroupView({
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1">
-        <h2 id={headingId} className="text-base font-semibold">
-          {group.title}
-        </h2>
-        {group.note !== undefined && (
-          <p className="text-sm text-muted-foreground">{group.note}</p>
-        )}
-      </div>
+      <h2 id={headingId} className="text-base font-semibold">
+        {group.title}
+      </h2>
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {group.cards.map(({ label, metric, note }) => {
+        {group.cards.map(({ label, metric }) => {
           const value = metric(overview);
           return (
             <li key={label} className="min-w-0">
@@ -112,10 +99,7 @@ function CardGroupView({
                 label={label}
                 value={formatCount(value.value)}
                 change={describeChange(value)}
-                lines={[
-                  previousLine(formatCount(value.previous)),
-                  ...(note === undefined ? [] : [note]),
-                ]}
+                lines={[previousLine(formatCount(value.previous))]}
               />
             </li>
           );

@@ -23,13 +23,6 @@ export const ORDER_HEADING: Record<OrderStatus, string> = {
   cancelled: "Đơn đã hủy",
 };
 
-/** The line under the `h1`, by status. */
-export const ORDER_DESCRIPTION: Record<OrderStatus, string> = {
-  pending: "Kiểm tra gói rồi xác nhận bằng thanh toán thử.",
-  paid: "Gói của bạn đã bắt đầu, bạn đăng tin được ngay.",
-  cancelled: "Đơn này đã hủy và không thể thanh toán nữa.",
-};
-
 /** The words of a status badge (the icon is chosen next to it). */
 export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
   pending: "Chờ thanh toán",
@@ -133,8 +126,6 @@ export const KEEP_ORDER = "Giữ đơn";
 /** The link of the plan gone notice, and the sentence under the start line of a pending order. */
 export const CHOOSE_ANOTHER_PLAN = "Chọn gói khác";
 
-export const CHOOSE_ANOTHER_HINT = "Chọn gói khác ở bảng giá sẽ hủy đơn này.";
-
 /**
  * When the plan of a pending order starts (AC-4), from the shared membership. A running plan means
  * the new one joins after it, on the day `paidUntil` the backend gave (the front end adds up no
@@ -155,9 +146,6 @@ export function startLine(
 
 // The history, `/landlord/orders` (AC-13 and AC-17).
 
-export const ORDERS_DESCRIPTION =
-  "Mọi đơn mua gói của bạn. Thanh toán chỉ là thanh toán thử, không có tiền thật.";
-
 export const BUY_PLAN = "Mua gói";
 
 export const ORDERS_FORBIDDEN_MESSAGE = "Bạn không có quyền xem đơn mua gói.";
@@ -165,9 +153,6 @@ export const ORDERS_FORBIDDEN_MESSAGE = "Bạn không có quyền xem đơn mua 
 export const ORDERS_FAILED_TITLE = "Không tải được danh sách đơn";
 
 export const NO_ORDERS_TITLE = "Bạn chưa có đơn nào";
-
-export const NO_ORDERS_DESCRIPTION =
-  "Chọn một gói ở bảng giá, đơn sẽ hiện ở đây.";
 
 export const NO_ORDERS_IN_FILTER_TITLE = "Chưa có đơn nào ở mục này";
 

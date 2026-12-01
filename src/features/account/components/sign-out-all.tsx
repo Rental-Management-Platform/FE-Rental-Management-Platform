@@ -61,10 +61,6 @@ export function SignOutAll() {
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        <p className="text-sm text-muted-foreground">
-          Dùng khi bạn mất thiết bị hoặc quên đăng xuất ở một máy lạ. Bạn sẽ bị
-          đăng xuất ở mọi nơi, kể cả thiết bị này.
-        </p>
         <AlertDialog
           open={open}
           // Escape and the backdrop must not close it while the request runs.

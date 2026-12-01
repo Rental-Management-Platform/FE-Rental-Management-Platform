@@ -17,7 +17,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/api/errors";
 import { FOCUS_RING } from "@/lib/focus-ring";
 import { formatPhone } from "@/lib/format";
-import { SITE_NAME } from "@/lib/site";
 import { useCountdown } from "@/lib/use-countdown";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
@@ -121,9 +120,6 @@ export function ContactPanel({
                 {formatPhone(view.phone)}
               </a>
             </Button>
-            <p className="text-sm text-muted-foreground">
-              Khi gọi, bạn hãy nói đã thấy tin này trên {SITE_NAME}.
-            </p>
           </>
         )}
 

@@ -82,10 +82,7 @@ async function SearchBar() {
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:px-6 md:py-8">
-      <PageHeader
-        title="Tìm phòng trọ"
-        description={LISTING_LIST_DESCRIPTION}
-      />
+      <PageHeader title="Tìm phòng trọ" />
       <Card>
         <CardContent>
           <Suspense fallback={<SearchBoxFallback />}>

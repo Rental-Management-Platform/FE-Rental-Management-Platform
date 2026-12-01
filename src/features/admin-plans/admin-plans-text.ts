@@ -7,9 +7,6 @@ import { formatCount } from "@/lib/format";
 
 export const ADMIN_PLANS_TITLE = "Gói và dùng thử";
 
-export const ADMIN_PLANS_DESCRIPTION =
-  "Tạo và sửa các gói chủ trọ có thể mua, và đặt số ngày, số tin của kỳ dùng thử. Thanh toán chỉ là thanh toán thử.";
-
 export const ADMIN_PLANS_FORBIDDEN_MESSAGE = "Bạn không có quyền xem các gói.";
 
 // The plans zone.
@@ -21,9 +18,6 @@ export const ADD_PLAN = "Thêm gói";
 export const PLANS_FAILED_TITLE = "Không tải được danh sách gói";
 
 export const NO_PLANS_TITLE = "Chưa có gói nào";
-
-export const NO_PLANS_DESCRIPTION =
-  "Chủ trọ chưa có gói nào để mua. Thêm gói đầu tiên để bảng giá có nội dung.";
 
 /** The heading of the table, which a screen reader hears again when the count changes. */
 export const plansHeading = (plans: readonly Pick<AdminPlan, "isActive">[]) => {
@@ -153,11 +147,6 @@ export const GONE_TOAST = "Gói này không còn nữa";
 // The trial settings zone.
 
 export const TRIAL_TITLE = "Kỳ dùng thử";
-
-export const TRIAL_NOTE_TITLE = "Khi đổi các tham số này";
-
-export const TRIAL_NOTE =
-  "Số ngày dùng thử chỉ áp cho chủ trọ đăng ký sau đó, người đã đăng ký giữ hạn cũ. Số tin dùng thử có hiệu lực ngay cho mọi chủ trọ còn trong kỳ.";
 
 export const SETTING_LABEL: Record<SettingKey, string> = {
   trial_days: "Số ngày dùng thử",

@@ -7,24 +7,20 @@ import type { RatingBlock, Statistics } from "@/lib/api/types";
 import { formatCount, formatRating } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import {
-  LANDLORD_RATING_NOTE,
   LANDLORD_RATING_TITLE,
   NEW_REVIEWS_LABEL,
   NO_RATING_TEXT,
   RATINGS_ZONE_TITLE,
   reviewCountLine,
-  ROOMS_RATING_NOTE,
   ROOMS_RATING_TITLE,
 } from "../landlord-stats-text";
 
 function RatingPanel({
   title,
-  note,
   rating,
   className,
 }: {
   title: string;
-  note: string;
   rating: RatingBlock;
   className?: string;
 }) {
@@ -36,12 +32,9 @@ function RatingPanel({
       aria-labelledby={titleId}
       className={cn("flex flex-col gap-3", className)}
     >
-      <div className="flex flex-col gap-0.5">
-        <h3 id={titleId} className="text-sm font-medium">
-          {title}
-        </h3>
-        <p className="text-sm text-muted-foreground">{note}</p>
-      </div>
+      <h3 id={titleId} className="text-sm font-medium">
+        {title}
+      </h3>
       {average === null ? (
         <p className="text-base text-muted-foreground">{NO_RATING_TEXT}</p>
       ) : (
@@ -77,14 +70,9 @@ export function RatingsZone({ statistics }: { statistics: Statistics }) {
   return (
     <StatsZone title={RATINGS_ZONE_TITLE}>
       <div className="grid gap-6 sm:grid-cols-2">
-        <RatingPanel
-          title={LANDLORD_RATING_TITLE}
-          note={LANDLORD_RATING_NOTE}
-          rating={ratings.landlord}
-        />
+        <RatingPanel title={LANDLORD_RATING_TITLE} rating={ratings.landlord} />
         <RatingPanel
           title={ROOMS_RATING_TITLE}
-          note={ROOMS_RATING_NOTE}
           rating={ratings.rooms}
           className="sm:border-l sm:pl-6"
         />

@@ -3,13 +3,7 @@
 import { CircleAlertIcon, ImagePlusIcon } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { FocusRequest } from "../hooks/use-picked-photos";
 import {
   ACCEPT_ATTRIBUTE,
@@ -93,10 +87,6 @@ export function PostPhotos({
     >
       <CardHeader className="border-b">
         <CardTitle id={titleId}>Ảnh của phòng</CardTitle>
-        <CardDescription>
-          Chọn từ 1 đến {MAX_PHOTOS} ảnh. Ảnh đầu tiên là ảnh bìa, bạn đổi được
-          thứ tự trước khi đăng.
-        </CardDescription>
       </CardHeader>
       <CardContent ref={contentRef} className="flex flex-col gap-4">
         {photos.length > 0 && (
@@ -127,7 +117,7 @@ export function PostPhotos({
         )}
         {isFull ? (
           <p className="text-sm text-muted-foreground">
-            Đã đủ {MAX_PHOTOS} ảnh. Hãy bỏ bớt một ảnh nếu muốn đổi.
+            Đã đủ {MAX_PHOTOS} ảnh.
           </p>
         ) : (
           <div className="flex flex-col items-start gap-2">
@@ -161,7 +151,7 @@ export function PostPhotos({
               <ImagePlusIcon aria-hidden="true" />
               Thêm ảnh
             </Button>
-            <p id={helpId} className="text-sm text-muted-foreground">
+            <p id={helpId} className="sr-only">
               {PHOTO_HELP}
             </p>
           </div>

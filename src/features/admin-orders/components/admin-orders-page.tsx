@@ -35,7 +35,6 @@ import {
 } from "../admin-order-filter";
 import { ADMIN_ORDERS_PATH } from "../admin-orders-path";
 import {
-  ADMIN_ORDERS_DESCRIPTION,
   ADMIN_ORDERS_FAILED_TITLE,
   ADMIN_ORDERS_FORBIDDEN_MESSAGE,
   ADMIN_ORDERS_TITLE,
@@ -43,7 +42,6 @@ import {
   BACKWARDS_TITLE,
   CLEAR_FILTERS,
   NO_MATCH_TITLE,
-  NO_ORDERS_DESCRIPTION,
   NO_ORDERS_TITLE,
 } from "../admin-orders-text";
 import {
@@ -200,10 +198,7 @@ export function AdminOrdersPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title={ADMIN_ORDERS_TITLE}
-        description={ADMIN_ORDERS_DESCRIPTION}
-      />
+      <PageHeader title={ADMIN_ORDERS_TITLE} />
 
       <AdminOrderFilterBar filters={filters} backwards={backwards} />
 
@@ -231,13 +226,7 @@ export function AdminOrdersSkeleton() {
 // matched and offers the way back to every order.
 function NoOrders({ filters }: { filters: AdminOrderFilters }) {
   if (!hasFilters(filters)) {
-    return (
-      <EmptyState
-        icon={ReceiptTextIcon}
-        title={NO_ORDERS_TITLE}
-        description={NO_ORDERS_DESCRIPTION}
-      />
-    );
+    return <EmptyState icon={ReceiptTextIcon} title={NO_ORDERS_TITLE} />;
   }
   return (
     <EmptyState

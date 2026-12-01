@@ -8,7 +8,6 @@ import { BuyControl } from "./buy-control";
 import { BuyNotices } from "./buy-notices";
 import { BuyProvider } from "./buy-provider";
 import { PlanCard } from "./plan-card";
-import { ViewerNote } from "./viewer-note";
 
 /**
  * The plans of the pricing page, read on the server as a guest (api-for-frontend.md, 6.26). It
@@ -54,7 +53,6 @@ export async function PricingScreen() {
           </li>
         ))}
       </ul>
-      <ViewerNote />
     </BuyProvider>
   );
 }

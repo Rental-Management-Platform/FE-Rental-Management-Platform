@@ -14,7 +14,6 @@ import { orderBlock } from "../order-block";
 import { ORDERS_PATH } from "../order-paths";
 import {
   BACK_TO_ORDERS,
-  ORDER_DESCRIPTION,
   ORDER_FORBIDDEN_MESSAGE,
   ORDER_HEADING,
   ORDER_LOAD_FAILED_TITLE,
@@ -135,7 +134,6 @@ function OrderScreen({ id }: { id: Uuid }) {
           />
         }
         title={order ? ORDER_HEADING[order.status] : ORDER_PAGE_TITLE}
-        description={order ? ORDER_DESCRIPTION[order.status] : undefined}
         actions={order && <OrderStatusBadge status={order.status} />}
       />
       {renderBody()}

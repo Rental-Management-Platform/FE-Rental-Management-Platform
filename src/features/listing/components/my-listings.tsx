@@ -193,7 +193,6 @@ export function MyListings() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Tin của tôi"
-        description="Quản lý các tin đã đăng: ẩn khi hết phòng, hiện lại khi còn phòng."
         actions={
           <Can permission="listing:create">
             <Button asChild size="lg">
@@ -243,7 +242,6 @@ function NoListings({ filter }: { filter: ListingFilter }) {
     return (
       <EmptyState
         title="Bạn chưa có tin nào"
-        description="Đăng tin đầu tiên để khách tìm trọ thấy phòng của bạn."
         action={
           <Can permission="listing:create">
             <Button asChild size="lg">

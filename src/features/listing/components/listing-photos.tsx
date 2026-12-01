@@ -7,13 +7,7 @@ import { toast } from "sonner";
 import { RateLimitNotice } from "@/components/states/rate-limit-notice";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Uuid } from "@/lib/api/types";
 import { mediaUrl } from "@/lib/media";
 import { useApi } from "@/lib/session/auth-provider";
@@ -25,7 +19,6 @@ import { useDeletePhoto } from "../hooks/use-delete-photo";
 import { usePhotoUploads } from "../hooks/use-photo-uploads";
 import {
   ACCEPT_ATTRIBUTE,
-  COVER_HELP,
   LAST_PHOTO_HELP,
   MAX_PHOTOS,
   PHOTO_HELP,
@@ -169,9 +162,6 @@ export function ListingPhotos({
             {images.length} trên {MAX_PHOTOS} ảnh
           </span>
         </CardTitle>
-        <CardDescription>
-          Ảnh được lưu ngay khi tải lên, bạn không cần bấm Lưu.
-        </CardDescription>
       </CardHeader>
       <CardContent ref={contentRef} className="flex flex-col gap-4">
         {/* A failed delete, in the backend's words. It clears on the next pick or delete. */}
@@ -183,9 +173,7 @@ export function ListingPhotos({
         )}
         <RateLimitNotice error={rateLimit} />
         {images.length + items.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            Tin chưa có ảnh. Hãy thêm ảnh để người thuê thấy phòng.
-          </p>
+          <p className="text-sm text-muted-foreground">Tin chưa có ảnh.</p>
         ) : (
           <>
             {/* Three columns at most: a failed tile holds two 44 px buttons side by side. */}
@@ -249,20 +237,17 @@ export function ListingPhotos({
                 }
               })}
             </ul>
-            {/* What to do to change the cover. With one photo it is also why delete is off. */}
+            {/* Why delete is off with one photo, read by a screen reader only. */}
             {images.length === 1 && (
-              <p id={lastPhotoHelpId} className="text-sm text-muted-foreground">
+              <p id={lastPhotoHelpId} className="sr-only">
                 {LAST_PHOTO_HELP}
               </p>
-            )}
-            {images.length >= 2 && (
-              <p className="text-sm text-muted-foreground">{COVER_HELP}</p>
             )}
           </>
         )}
         {isFull ? (
           <p className="text-sm text-muted-foreground">
-            Đã đủ {MAX_PHOTOS} ảnh. Hãy xóa bớt một ảnh trước nếu muốn thêm.
+            Đã đủ {MAX_PHOTOS} ảnh.
           </p>
         ) : (
           <div className="flex flex-col items-start gap-2">
@@ -295,7 +280,7 @@ export function ListingPhotos({
               <ImagePlusIcon aria-hidden="true" />
               Thêm ảnh
             </Button>
-            <p id={helpId} className="text-sm text-muted-foreground">
+            <p id={helpId} className="sr-only">
               {PHOTO_HELP}
             </p>
           </div>

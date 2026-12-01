@@ -4,7 +4,7 @@ import { MAX_PRICE } from "./schemas/search-params";
 // Words shared by the page header, the heading of the results and the page metadata, so the
 // same text is on the screen and in the tab and in the search result (spec 0009, AC-12).
 
-/** The one line under the title of the plain list page, and its meta description. */
+/** The meta description of the plain list page, for search engines and link cards. */
 export const LISTING_LIST_DESCRIPTION =
   "Phòng trọ, nhà cho thuê và căn hộ mini do chủ trọ đăng trực tiếp. Tìm theo tên đường, phường hoặc từ khóa.";
 
@@ -57,19 +57,6 @@ export const PRICE_RANGE_NOTICE = {
     "Giá từ đang lớn hơn giá đến, nên chưa tìm được. Hãy sửa lại khoảng giá.",
   fix: "Bỏ khoảng giá",
 } as const;
-
-/**
- * What the empty state says when nothing matches, by what is set (spec 0016, AC-14). The caller
- * only asks this when there is a keyword, a filter or both.
- */
-export function noMatchHint(keyword: boolean, filters: boolean): string {
-  if (keyword && filters) {
-    return "Thử đổi từ khóa hoặc bỏ bớt bộ lọc để xem thêm phòng.";
-  }
-  return keyword
-    ? "Thử đổi từ khóa để xem thêm phòng."
-    : "Thử bỏ bớt bộ lọc để xem thêm phòng.";
-}
 
 // A keyword in a heading or a title is cut, so a long one cannot push the count off the screen.
 const SHOWN_KEYWORD_LENGTH = 60;

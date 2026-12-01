@@ -3,13 +3,7 @@
 import { useId } from "react";
 import { useController, type Control } from "react-hook-form";
 import { ErrorState } from "@/components/states/error-state";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FieldError } from "@/components/ui/field";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -57,11 +51,7 @@ export function AmenityField({
       aria-describedby={error ? errorId : undefined}
     >
       <CardHeader className="border-b">
-        <CardTitle id={titleId}>Tiện ích</CardTitle>
-        <CardDescription>
-          Không bắt buộc. Tích những gì nhà trọ có, tối đa {MAX_AMENITIES} tiện
-          ích.
-        </CardDescription>
+        <CardTitle id={titleId}>Tiện ích (không bắt buộc)</CardTitle>
       </CardHeader>
       <CardContent className="gap-4">
         {catalog.status === "loading" && (

@@ -35,7 +35,7 @@ export const REVENUE_TABS = [
     unit: "₫",
     yFloor: 100_000,
     yAxisWidth: 84,
-    total: ({ paidAmount }) => `${formatMoney(paidAmount)} (thanh toán thử)`,
+    total: ({ paidAmount }) => formatMoney(paidAmount),
   },
   {
     id: "count",

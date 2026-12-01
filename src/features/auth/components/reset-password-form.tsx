@@ -153,10 +153,6 @@ function ResetFields({
             )}
           </FormField>
         </FieldGroup>
-        <p className="text-sm text-muted-foreground">
-          Sau khi đặt lại, mọi thiết bị đang đăng nhập tài khoản này sẽ phải
-          đăng nhập lại.
-        </p>
         <FailureNotice
           failure={failure}
           message={errors.root?.server?.message}

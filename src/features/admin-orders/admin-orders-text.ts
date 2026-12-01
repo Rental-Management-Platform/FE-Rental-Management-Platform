@@ -4,9 +4,6 @@
 
 export const ADMIN_ORDERS_TITLE = "Đơn của mọi chủ trọ";
 
-export const ADMIN_ORDERS_DESCRIPTION =
-  "Mọi đơn mua gói của các chủ trọ. Thanh toán chỉ là thanh toán thử, không có tiền thật.";
-
 export const ADMIN_ORDERS_FORBIDDEN_MESSAGE =
   "Bạn không có quyền xem đơn của mọi chủ trọ.";
 
@@ -50,11 +47,6 @@ export const PAID_COUNT_LABEL = "Số đơn đã trả";
 
 export const PAID_AMOUNT_LABEL = "Tổng tiền đã trả";
 
-export const TEST_PAYMENT_BADGE = "Thanh toán thử";
-
-export const TOTALS_NOTE =
-  "Cộng trên mọi đơn khớp bộ lọc, không chỉ trang đang xem. Đây là tiền của thanh toán thử.";
-
 export const TOTALS_LOADING = "Đang tải tổng";
 
 // The table zone.
@@ -79,9 +71,6 @@ export const STATUS_NAV_LABEL = "Lọc đơn theo trạng thái";
 export const onlyLandlordLabel = (label: string) => `Chỉ xem đơn của ${label}`;
 
 export const NO_ORDERS_TITLE = "Chưa có đơn nào";
-
-export const NO_ORDERS_DESCRIPTION =
-  "Khi một chủ trọ mua gói, đơn của họ sẽ hiện ở đây.";
 
 export const NO_MATCH_TITLE = "Không có đơn nào khớp bộ lọc";
 

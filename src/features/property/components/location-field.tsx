@@ -10,13 +10,7 @@ import {
 import { FormField, type FormFieldAria } from "@/components/form/form-field";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { checkPin } from "@/features/location-map/area";
 import { MapSkeleton } from "@/features/location-map/components/map-skeleton";
@@ -61,7 +55,6 @@ export function LocationField({
   const titleId = useId();
   const panelId = useId();
   const hintId = useId();
-  const searchHintId = useId();
   const mapModule = useMapModule();
   const [tilesFailed, setTilesFailed] = useState(false);
   const { state, load } = mapModule;
@@ -107,10 +100,7 @@ export function LocationField({
   return (
     <Card role="group" aria-labelledby={titleId}>
       <CardHeader className="border-b">
-        <CardTitle id={titleId}>Vị trí trên bản đồ</CardTitle>
-        <CardDescription>
-          Không bắt buộc. Ghim vị trí nhà trọ trên bản đồ, hoặc bỏ qua bước này.
-        </CardDescription>
+        <CardTitle id={titleId}>Vị trí trên bản đồ (không bắt buộc)</CardTitle>
       </CardHeader>
       <CardContent className="gap-5">
         <div className="flex flex-col items-start gap-2">
@@ -209,10 +199,6 @@ export function LocationField({
                 </Alert>
               )}
 
-              <p className="hidden text-sm text-muted-foreground pointer-coarse:block">
-                Dùng hai ngón tay để di chuyển bản đồ.
-              </p>
-
               <div className="grid gap-4 sm:grid-cols-2">
                 <FormField control={control} name="latitude" label="Vĩ độ">
                   {({ field, aria }) => (
@@ -243,7 +229,6 @@ export function LocationField({
                     variant="outline"
                     size="lg"
                     disabled={!canSearch}
-                    aria-describedby={searchHintId}
                     onClick={location.searchAddress}
                   >
                     <SearchIcon aria-hidden="true" />
@@ -259,11 +244,6 @@ export function LocationField({
                     Xóa ghim
                   </Button>
                 </div>
-                <p id={searchHintId} className="text-sm text-muted-foreground">
-                  Đã gõ số nhà và tên đường ở trên? Bấm &ldquo;Tìm vị trí trên
-                  bản đồ&rdquo; để ghim theo địa chỉ đó. Bấm hoặc kéo ghim thì
-                  địa chỉ đổi theo nơi bạn chọn.
-                </p>
                 <p className="text-sm text-muted-foreground">
                   Bản đồ và tìm địa chỉ do OpenStreetMap cung cấp. Địa chỉ bạn
                   nhập và điểm bạn ghim được gửi tới OpenStreetMap khi bạn tìm.

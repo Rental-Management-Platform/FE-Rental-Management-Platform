@@ -14,7 +14,6 @@ import {
   CANCEL,
   CANCELLING,
   CANNOT_PAY_NOTE,
-  CHOOSE_ANOTHER_HINT,
   PAY,
   PAYING,
   PAYMENT_TITLE,
@@ -61,8 +60,7 @@ export function PaymentZone() {
 
         <div className="flex flex-col gap-1">
           {start && <p className="text-base">{start}</p>}
-          <p className="text-sm text-muted-foreground">
-            {CHOOSE_ANOTHER_HINT}{" "}
+          <p className="text-sm">
             <Link
               href={PRICING_PATH}
               className={cn(

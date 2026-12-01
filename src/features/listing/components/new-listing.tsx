@@ -18,7 +18,6 @@ import { ownerListingKey } from "../api/owner-listing";
 import { previewsByImageId, type PickedPhoto } from "../schemas/picked-photos";
 import { ListingCreated } from "./listing-created";
 import { ListingPhotos } from "./listing-photos";
-import { ListingTips } from "./listing-tips";
 import { PostListingForm } from "./post-listing-form";
 
 // The property to start with: the wanted one when it is in the list, else the only one there
@@ -137,7 +136,6 @@ export function NewListing() {
         <EmptyState
           icon={HousePlusIcon}
           title="Bạn chưa có nhà trọ"
-          description="Hãy tạo nhà trọ trước, rồi đăng tin vào đó."
           action={
             <Button asChild size="lg">
               <Link href="/landlord/properties/new">Thêm nhà trọ</Link>
@@ -162,10 +160,7 @@ export function NewListing() {
   return (
     <div className="flex flex-col gap-6">
       <MembershipStrip />
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        {renderMain()}
-        <ListingTips />
-      </div>
+      {renderMain()}
     </div>
   );
 }

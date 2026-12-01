@@ -13,7 +13,6 @@ import {
   ACTIONS_ZONE_TITLE,
   ALL_REPORTS_OF_LISTING,
   CLOSED_AT_LABEL,
-  CLOSE_REMINDER,
   CREATED_LABEL,
   DESCRIPTION_LABEL,
   DISMISS_BUTTON,
@@ -231,7 +230,6 @@ export function ActionsZone({
   if (!canClose(report)) return null;
   return (
     <StatsZone title={ACTIONS_ZONE_TITLE}>
-      <p className="text-sm text-muted-foreground">{CLOSE_REMINDER}</p>
       <div className="flex flex-wrap gap-3">
         <Button
           type="button"

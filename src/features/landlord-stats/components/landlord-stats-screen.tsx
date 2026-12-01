@@ -17,7 +17,6 @@ import { useSession } from "@/lib/session/auth-provider";
 import { useLandlordStats } from "../hooks/use-landlord-stats";
 import {
   ADD_PROPERTY_LABEL,
-  EMPTY_DESCRIPTION,
   EMPTY_TITLE,
   FORBIDDEN_MESSAGE,
   POST_LISTING_LABEL,
@@ -102,7 +101,6 @@ function StatsBody({
           <EmptyState
             icon={HousePlusIcon}
             title={EMPTY_TITLE}
-            description={EMPTY_DESCRIPTION}
             action={
               <div className="flex flex-wrap justify-center gap-3">
                 <Button asChild size="lg">

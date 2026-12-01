@@ -11,7 +11,6 @@ import { isApiError } from "@/lib/api/errors";
 import { useApi, useSession } from "@/lib/session/auth-provider";
 import { can } from "@/lib/session/can";
 import {
-  ADMIN_PERMISSIONS_DESCRIPTION,
   ADMIN_PERMISSIONS_FORBIDDEN_MESSAGE,
   ADMIN_PERMISSIONS_TITLE,
   READ_FAILED_TITLE,
@@ -59,10 +58,7 @@ export function AdminPermissionsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title={ADMIN_PERMISSIONS_TITLE}
-        description={ADMIN_PERMISSIONS_DESCRIPTION}
-      />
+      <PageHeader title={ADMIN_PERMISSIONS_TITLE} />
       {catalog.data !== undefined && types.data !== undefined ? (
         <PermissionEditor
           modules={modules}

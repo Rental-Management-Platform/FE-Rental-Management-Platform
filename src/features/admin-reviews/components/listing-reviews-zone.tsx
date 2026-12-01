@@ -9,7 +9,6 @@ import type { AdminListingReview, Uuid } from "@/lib/api/types";
 import { useApi } from "@/lib/session/auth-provider";
 import {
   COLUMN_LISTING,
-  LISTING_NO_REVIEWS_DESCRIPTION,
   LISTING_ZONE_FAILED_TITLE,
   LISTING_ZONE_TABLE_CAPTION,
   reviewAbout,
@@ -39,7 +38,6 @@ import { ReviewTable } from "./review-table";
 const WORDS: ReviewListWords = {
   heading: reviewsHeading,
   failedTitle: LISTING_ZONE_FAILED_TITLE,
-  noneDescription: LISTING_NO_REVIEWS_DESCRIPTION,
 };
 
 /**

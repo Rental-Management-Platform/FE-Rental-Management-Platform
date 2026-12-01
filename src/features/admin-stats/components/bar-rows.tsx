@@ -7,7 +7,7 @@ export interface BarRow {
   label: string;
   /** The count of the row, a field of the answer. */
   count: number;
-  /** A quiet line under the row. */
+  /** A quiet line under the row, made of numbers of the answer (such as how many are locked). */
   note?: ReactNode;
 }
 

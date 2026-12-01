@@ -24,7 +24,6 @@ import {
   EXPORT_BUTTON,
   EXPORT_DENIED_MESSAGE,
   EXPORT_FAILED_TITLE,
-  EXPORT_LEAD,
   EXPORT_TYPE_LABEL,
   EXPORT_TYPE_OPTIONS,
   EXPORT_ZONE_TITLE,
@@ -35,9 +34,9 @@ import { ExportPeriodFields } from "./export-period-fields";
 /**
  * The zone "Tải file Excel" of the revenue page (scope #43, spec 0027): a select of the six types of
  * period, the fields of the chosen type, and the button "Tải Excel". The period is its own and never
- * the range above it, and the zone says so once. The button and every field are off while a file is
- * read and, for the button, after a 429 until its wait ends. It sits inside the screen that already
- * hides itself without `order:report`, so it never shows to someone the API would refuse.
+ * the range above it. The button and every field are off while a file is read and, for the button,
+ * after a 429 until its wait ends. It sits inside the screen that already hides itself without
+ * `order:report`, so it never shows to someone the API would refuse.
  */
 export function RevenueExportZone() {
   const {
@@ -58,7 +57,6 @@ export function RevenueExportZone() {
 
   return (
     <StatsZone title={EXPORT_ZONE_TITLE}>
-      <p className="text-sm text-muted-foreground">{EXPORT_LEAD}</p>
       <Field className="sm:w-60">
         <FieldLabel htmlFor={typeId}>{EXPORT_TYPE_LABEL}</FieldLabel>
         <Select

@@ -70,10 +70,7 @@ export function AccountScreen() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title="Tài khoản của tôi"
-        description="Xem và sửa thông tin của bạn, đổi mật khẩu và quản lý các thiết bị đang đăng nhập."
-      />
+      <PageHeader title="Tài khoản của tôi" />
       {renderBody()}
     </div>
   );

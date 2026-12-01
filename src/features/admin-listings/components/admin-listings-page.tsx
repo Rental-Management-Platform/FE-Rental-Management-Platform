@@ -26,12 +26,10 @@ import {
   RESULTS_HEADING_ID,
 } from "../admin-listings-path";
 import {
-  ADMIN_LISTINGS_DESCRIPTION,
   ADMIN_LISTINGS_FAILED_TITLE,
   ADMIN_LISTINGS_FORBIDDEN_MESSAGE,
   ADMIN_LISTINGS_TITLE,
   CLEAR_FILTERS,
-  NO_LISTINGS_DESCRIPTION,
   NO_LISTINGS_TITLE,
   NO_MATCH_TITLE,
   PAGE_EMPTY_TITLE,
@@ -207,10 +205,7 @@ export function AdminListingsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader
-        title={ADMIN_LISTINGS_TITLE}
-        description={ADMIN_LISTINGS_DESCRIPTION}
-      />
+      <PageHeader title={ADMIN_LISTINGS_TITLE} />
       <ModerationFilterBar filters={filters} />
       <Card>{renderBody()}</Card>
 
@@ -244,13 +239,7 @@ export function AdminListingsSkeleton() {
 // says nothing matched and offers the way back.
 function NoListings({ filters }: { filters: ModerationFilters }) {
   if (!hasFilters(filters)) {
-    return (
-      <EmptyState
-        icon={ShieldAlertIcon}
-        title={NO_LISTINGS_TITLE}
-        description={NO_LISTINGS_DESCRIPTION}
-      />
-    );
+    return <EmptyState icon={ShieldAlertIcon} title={NO_LISTINGS_TITLE} />;
   }
   return (
     <EmptyState

@@ -6,9 +6,6 @@ import { formatCount } from "@/lib/format";
 
 export const ADMIN_USERS_TITLE = "Người dùng";
 
-export const ADMIN_USERS_DESCRIPTION =
-  "Tìm tài khoản để khóa, mở khóa hoặc thu hồi phiên đăng nhập. Danh sách có mọi loại tài khoản, người mới đăng ký nằm trên cùng.";
-
 export const ADMIN_USERS_FORBIDDEN_MESSAGE =
   "Bạn không có quyền xem danh sách người dùng.";
 
@@ -76,14 +73,7 @@ export const CLEAR_FILTERS = "Xóa bộ lọc";
 
 export const NO_USERS_TITLE = "Chưa có người dùng nào";
 
-export const NO_USERS_DESCRIPTION =
-  "Khi có người đăng ký tài khoản, họ sẽ hiện ở đây.";
-
 export const NO_MATCH_TITLE = "Không có người dùng nào khớp";
-
-/** The one thing a search cannot do, said where it shows (the API is accent sensitive, 6.34). */
-export const NO_MATCH_ACCENT =
-  "Tên phải gõ đúng dấu: “nguyen” không tìm ra “Nguyễn”.";
 
 export const PAGE_EMPTY_TITLE = "Trang này không có người dùng";
 

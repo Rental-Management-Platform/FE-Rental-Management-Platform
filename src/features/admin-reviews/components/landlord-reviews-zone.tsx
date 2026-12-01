@@ -8,7 +8,6 @@ import type { AdminReview, Uuid } from "@/lib/api/types";
 import { useApi } from "@/lib/session/auth-provider";
 import {
   COLUMN_LANDLORD,
-  LANDLORD_NO_REVIEWS_DESCRIPTION,
   LANDLORD_ZONE_FAILED_TITLE,
   LANDLORD_ZONE_TABLE_CAPTION,
   NO_NAME,
@@ -40,7 +39,6 @@ import { ReviewTable } from "./review-table";
 const WORDS: ReviewListWords = {
   heading: reviewsHeading,
   failedTitle: LANDLORD_ZONE_FAILED_TITLE,
-  noneDescription: LANDLORD_NO_REVIEWS_DESCRIPTION,
 };
 
 /**

@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadingState } from "@/components/states/loading-state";
-import {
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { RegisterForm } from "@/features/auth/components/register-form";
 
 export const metadata: Metadata = {
@@ -23,7 +18,6 @@ export default function RegisterPage() {
         <CardTitle>
           <h1>Đăng ký</h1>
         </CardTitle>
-        <CardDescription>Chọn loại tài khoản bạn cần.</CardDescription>
       </CardHeader>
       <CardContent>
         <Suspense fallback={<LoadingState variant="form" fields={2} />}>

@@ -7,19 +7,10 @@ import { formatCount } from "@/lib/format";
 
 export const ADMIN_PERMISSIONS_TITLE = "Phân quyền";
 
-export const ADMIN_PERMISSIONS_DESCRIPTION =
-  "Chọn hành động mà người đăng bài và người tìm trọ được làm. Quyền của quản trị viên không đổi được.";
-
 export const ADMIN_PERMISSIONS_FORBIDDEN_MESSAGE =
   "Bạn không có quyền xem phân quyền.";
 
 export const READ_FAILED_TITLE = "Không tải được phân quyền";
-
-export const NOTE_TITLE = "Khi bạn lưu";
-
-/** The delay is in the contract (api-for-frontend.md, section 5): a token carries a copy of the permissions. */
-export const NOTE =
-  "Quyền mới có hiệu lực với người đang đăng nhập trong tối đa 15 phút, khi phiên của họ làm mới. Người đăng nhập lại thì có ngay.";
 
 export const READ_ONLY_NOTE =
   "Bạn chỉ có quyền xem phân quyền, không lưu được.";

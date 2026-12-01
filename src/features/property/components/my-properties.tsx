@@ -105,7 +105,6 @@ export function MyProperties() {
         <EmptyState
           icon={HousePlusIcon}
           title="Bạn chưa có nhà trọ nào"
-          description="Tạo nhà trọ đầu tiên, rồi đăng tin các phòng của bạn vào đó."
           action={
             <Can permission="property:create">
               <Button asChild size="lg">
@@ -149,7 +148,6 @@ export function MyProperties() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Nhà trọ của tôi"
-        description="Mỗi nhà trọ giữ địa chỉ của các phòng bạn cho thuê. Sửa phí, tiện ích hay vị trí một lần, mọi tin của nhà trọ đó cùng đổi theo."
         actions={
           <Can permission="property:create">
             <Button asChild size="lg">

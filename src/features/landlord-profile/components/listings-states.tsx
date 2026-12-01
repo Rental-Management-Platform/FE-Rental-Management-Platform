@@ -7,11 +7,7 @@ import { landlordListingsHref } from "../landlord-id";
 /** The landlord has no visible listing (api-for-frontend.md, section 7, "Hồ sơ chủ trọ", step 4). */
 export function NoListings() {
   return (
-    <EmptyState
-      icon={HouseIcon}
-      title="Chủ trọ chưa có tin nào đang hiện"
-      description="Hãy quay lại sau, chủ trọ có thể sẽ đăng tin mới."
-    />
+    <EmptyState icon={HouseIcon} title="Chủ trọ chưa có tin nào đang hiện" />
   );
 }
 

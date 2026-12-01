@@ -6,20 +6,6 @@ import { formatCount } from "@/lib/format";
 
 export const ADMIN_REVIEWS_TITLE = "Kiểm duyệt đánh giá";
 
-/**
- * The line under the title, for the tab on screen. Both say what an unhide does, because an unhide
- * of a review differs from an unhide of a listing: the review goes straight back to showing (api
- * 6.40 and 6.41), with no step for the landlord or the writer in between. The room tab also says
- * why a link to a listing may not open: a listing that is hidden or deleted has no public page, and
- * the list of room reviews still holds its reviews (api 6.41), so the link is the one thing that
- * can fail.
- */
-export const ADMIN_LANDLORD_REVIEWS_DESCRIPTION =
-  "Tìm đánh giá về chủ trọ, kể cả đánh giá đang ẩn. Ẩn đánh giá vi phạm kèm lý do. Gỡ ẩn đưa đánh giá hiện lại ngay, không cần ai bấm thêm.";
-
-export const ADMIN_LISTING_REVIEWS_DESCRIPTION =
-  "Tìm đánh giá về từng phòng, kể cả đánh giá đang ẩn và đánh giá của tin đã ẩn. Ẩn đánh giá vi phạm kèm lý do. Gỡ ẩn đưa đánh giá hiện lại ngay. Tin đã ẩn hoặc đã xóa không còn trang công khai, nên tin đó có thể không mở được.";
-
 export const ADMIN_REVIEWS_FORBIDDEN_MESSAGE =
   "Bạn không có quyền kiểm duyệt đánh giá.";
 
@@ -203,12 +189,6 @@ export const reviewsHeading = (total: number) =>
 // The states of a list. They are the same words for both kinds of review.
 
 export const NO_REVIEWS_TITLE = "Chưa có đánh giá nào";
-
-export const LANDLORD_NO_REVIEWS_DESCRIPTION =
-  "Khi người tìm trọ đánh giá một chủ trọ, đánh giá sẽ hiện ở đây.";
-
-export const LISTING_NO_REVIEWS_DESCRIPTION =
-  "Khi người tìm trọ đánh giá một phòng, đánh giá sẽ hiện ở đây.";
 
 export const NO_MATCH_TITLE = "Không có đánh giá nào khớp";
 

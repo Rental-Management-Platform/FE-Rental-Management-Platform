@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LoadingState } from "@/components/states/loading-state";
-import {
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ResetPasswordForm } from "@/features/auth/components/reset-password-form";
 
 // The address holds a one time code until the form has read it, so the page asks the browser to
@@ -27,9 +22,6 @@ export default function ResetPasswordPage() {
         <CardTitle>
           <h1>Đặt lại mật khẩu</h1>
         </CardTitle>
-        <CardDescription>
-          Nhập mật khẩu mới cho tài khoản của bạn.
-        </CardDescription>
       </CardHeader>
       <CardContent>
         <Suspense fallback={<LoadingState variant="form" fields={1} />}>

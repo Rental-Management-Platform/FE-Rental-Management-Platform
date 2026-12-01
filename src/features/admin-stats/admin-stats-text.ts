@@ -7,22 +7,14 @@ import { formatCount } from "@/lib/format";
 import type { AdminChartTab } from "./admin-chart-metrics";
 
 export const STATS_TITLE = "Tổng quan";
-export const STATS_DESCRIPTION =
-  "Số liệu của cả nền tảng: việc cần xử lý, trạng thái hiện tại và biến động theo khoảng ngày.";
 
 export const FORBIDDEN_MESSAGE =
   "Tài khoản của bạn chưa có quyền xem tổng quan.";
 export const ERROR_TITLE = "Không tải được tổng quan";
 
-/** Views by day only exist since the day the backend began to write them (api-for-frontend.md, 6.43). */
-export const VIEWS_SINCE_NOTE = "Lượt xem theo ngày tính từ 16/11/2026.";
-
 // The two groups of number cards under the range bar (AC-9).
 export const REGISTRATION_GROUP_TITLE = "Đăng ký và tin mới";
 export const ENGAGEMENT_GROUP_TITLE = "Mức quan tâm";
-/** These numbers count by other rules than a landlord's own, so the page says so once (api-for-frontend.md, 6.43). */
-export const ENGAGEMENT_GROUP_NOTE =
-  "Mọi số ở đây tính cả dòng đang bị ẩn hoặc của tài khoản bị khóa.";
 
 // The daily chart (AC-10 and AC-11).
 export const DAILY_ZONE_TITLE = "Theo ngày";
@@ -66,7 +58,6 @@ export const wardsTableCaption = (period: AdminOverview["period"]) =>
 // The strip at the top (AC-5).
 export const TO_HANDLE_TITLE = "Cần xử lý";
 export const NONE_TEXT = "Không có";
-export const ALL_CLEAR_TEXT = "Không có gì cần xử lý";
 
 // The three zones of the state of the platform now, above the range bar (AC-6, AC-7 and AC-8).
 // Numbers of the moment: they have no arrow and do not change with the range.
@@ -90,9 +81,6 @@ export const landlordsTotalLine = (total: number) =>
 export const LISTINGS_ZONE_TITLE = "Tin đăng";
 export const LISTING_PUBLIC_LABEL = "Đang hiện công khai";
 export const LISTING_NOT_PUBLIC_LABEL = "Hiện nhưng khách không thấy";
-/** Why a listing can be visible yet not public (api-for-frontend.md, 6.43). */
-export const LISTING_NOT_PUBLIC_NOTE =
-  "Chủ trọ bị khóa, hết dùng thử và hết gói, hoặc vượt hạn mức.";
 export const LISTING_OWNER_HIDDEN_LABEL = "Chủ trọ ẩn";
 export const LISTING_ADMIN_HIDDEN_LABEL = "Quản trị viên ẩn";
 export const listingsTotalLine = (total: number) =>

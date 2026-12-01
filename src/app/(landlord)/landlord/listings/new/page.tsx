@@ -27,7 +27,6 @@ export default function NewListingPage() {
           />
         }
         title="Đăng tin mới"
-        description="Điền thông tin phòng cho thuê. Tin hiện ngay khi đăng, không có bước duyệt."
       />
       {/* `NewListing` reads `?propertyId=`, which a prerendered page cannot know: the part
           below the header waits in a Suspense boundary (Next.js docs, "useSearchParams"). */}

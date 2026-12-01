@@ -6,9 +6,6 @@ import { formatCount } from "@/lib/format";
 
 export const ADMIN_LISTINGS_TITLE = "Kiểm duyệt tin";
 
-export const ADMIN_LISTINGS_DESCRIPTION =
-  "Tìm tin của mọi chủ trọ, kể cả tin đang ẩn. Ẩn tin vi phạm kèm lý do và gỡ ẩn khi chủ trọ đã sửa. Gỡ ẩn không tự hiện tin: chủ trọ phải bấm Hiện.";
-
 export const ADMIN_LISTINGS_FORBIDDEN_MESSAGE =
   "Bạn không có quyền kiểm duyệt tin.";
 
@@ -85,9 +82,6 @@ export const onlyLandlordLabel = (name: string) => `Chỉ xem tin của ${name}`
 // The states.
 
 export const NO_LISTINGS_TITLE = "Chưa có tin nào";
-
-export const NO_LISTINGS_DESCRIPTION =
-  "Khi chủ trọ đăng tin, tin sẽ hiện ở đây.";
 
 export const NO_MATCH_TITLE = "Không có tin nào khớp";
 
