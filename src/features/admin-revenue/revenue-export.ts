@@ -24,8 +24,40 @@ export type RevenueExportType = (typeof EXPORT_TYPES)[number];
 /** The type the zone opens on: the last 30 days, as the file was before `type` existed. */
 export const DEFAULT_EXPORT_TYPE: RevenueExportType = "dayRange";
 
-const QUARTERS = ["1", "2", "3", "4"] as const;
-export type ExportQuarter = (typeof QUARTERS)[number];
+/** The value of the type select back to a type, or `null` for anything the API would refuse. */
+export const parseExportType = (value: string): RevenueExportType | null =>
+  EXPORT_TYPES.find((type) => type === value) ?? null;
+
+export const EXPORT_QUARTERS = ["1", "2", "3", "4"] as const;
+export type ExportQuarter = (typeof EXPORT_QUARTERS)[number];
+
+/** The value of the quarter select back to a quarter, or `null`. */
+export const parseQuarter = (value: string): ExportQuarter | null =>
+  EXPORT_QUARTERS.find((quarter) => quarter === value) ?? null;
+
+/** The two digit months of the month select, `01` to `12`. */
+export const EXPORT_MONTHS = Array.from({ length: 12 }, (_, index) =>
+  String(index + 1).padStart(2, "0"),
+);
+
+/** How many years the year selects list: this year and the four before it. */
+const EXPORT_YEAR_COUNT = 5;
+
+/** The years on offer, this year first, as the year selects list them. `today` is `YYYY-MM-DD`. */
+export const exportYears = (today: DateOnly): string[] =>
+  Array.from({ length: EXPORT_YEAR_COUNT }, (_, index) =>
+    String(Number(today.slice(0, 4)) - index),
+  );
+
+/** `2026-11` into its year (`2026`) and month (`11`). Text that is not a month gives `""` parts. */
+export function splitMonth(value: string): { year: string; month: string } {
+  const [year = "", month = ""] = value.split("-");
+  return { year, month };
+}
+
+/** The year and the month of the two selects back to `YYYY-MM`. */
+export const joinMonth = (year: string, month: string): string =>
+  `${year}-${month}`;
 
 /**
  * A period as the API takes it. Every value is a string in the contract's pattern (`YYYY-MM-DD`,
@@ -59,7 +91,8 @@ export function seedPeriod(
       return {
         type,
         year,
-        quarter: QUARTERS[Math.floor((Number(today.slice(5, 7)) - 1) / 3)],
+        quarter:
+          EXPORT_QUARTERS[Math.floor((Number(today.slice(5, 7)) - 1) / 3)],
       };
     case "monthRange":
       return { type, fromMonth: `${year}-01`, toMonth: month };

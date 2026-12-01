@@ -6,6 +6,7 @@ import { rangeText } from "@/components/stats/stats-text";
 import type { RevenueResponse } from "@/lib/api/types";
 import { formatCount } from "@/lib/format";
 import type { RevenueTab } from "./revenue-chart-metrics";
+import type { RevenueExportType } from "./revenue-export";
 import type { GroupBy, RevenueRequest } from "./revenue-view";
 
 export const REVENUE_TITLE = "Doanh thu";
@@ -54,9 +55,30 @@ export const ordersLine = (count: number) => `${formatCount(count)} đơn`;
 export const EXPORT_ZONE_TITLE = "Tải file Excel (thanh toán thử)";
 export const EXPORT_LEAD =
   "File tính theo kỳ chọn ở đây, không theo khoảng ngày đang chọn ở trên.";
+export const EXPORT_TYPE_LABEL = "Loại kỳ";
+/** The six items of the type select, by the `type` they send. */
+export const EXPORT_TYPE_OPTIONS: Record<RevenueExportType, string> = {
+  dayRange: "Khoảng ngày",
+  month: "Một tháng",
+  quarter: "Một quý",
+  monthRange: "Khoảng tháng",
+  year: "Một năm",
+  yearRange: "Khoảng năm",
+};
 export const EXPORT_FROM_DAY_LABEL = "Từ ngày";
 export const EXPORT_TO_DAY_LABEL = "Đến ngày";
 export const EXPORT_DAY_PLACEHOLDER = "Chọn ngày";
+export const EXPORT_MONTH_LABEL = "Tháng";
+export const EXPORT_QUARTER_LABEL = "Quý";
+export const EXPORT_YEAR_LABEL = "Năm";
+export const EXPORT_FROM_MONTH_LABEL = "Từ tháng";
+export const EXPORT_TO_MONTH_LABEL = "Đến tháng";
+export const EXPORT_FROM_YEAR_LABEL = "Từ năm";
+export const EXPORT_TO_YEAR_LABEL = "Đến năm";
+/** "Tháng 11": an item of the month select, from its two digits (`11`). */
+export const exportMonthOption = (month: string) => `Tháng ${Number(month)}`;
+/** "Quý 4": an item of the quarter select. */
+export const exportQuarterOption = (quarter: string) => `Quý ${quarter}`;
 export const EXPORT_BUTTON = "Tải Excel";
 export const EXPORTING = "Đang tải file";
 export const exportedToast = (fileName: string) => `Đã tải ${fileName}`;

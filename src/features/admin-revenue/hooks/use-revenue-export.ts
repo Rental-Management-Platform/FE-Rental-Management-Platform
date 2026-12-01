@@ -14,29 +14,41 @@ import {
   revenueExportFileName,
   seedPeriod,
   type RevenueExportPeriod,
+  type RevenueExportType,
 } from "../revenue-export";
 import { exportedToast } from "../revenue-text";
 
+// The last value of each type the person has looked at, so a trip to another type loses nothing.
+type Drafts = Partial<Record<RevenueExportType, RevenueExportPeriod>>;
+
 /**
- * The Excel download of the revenue page (scope #43, spec 0027): the period of the file, whether a
- * download runs, what a failed one says, and the press that starts it.
+ * The Excel download of the revenue page (scope #43, spec 0027): the type and the period of the
+ * file, whether a download runs, what a failed one says, and the press that starts it.
  *
- * The period is state of its own and never the range of the page. It opens on the last 30 days,
- * worked out from the day in Vietnam when the zone mounts. A press reads the file with the token in
- * memory, checks the answer is the spreadsheet (the client refuses anything else), saves it under
- * the name of the period that was sent, and says so in a toast. Nothing is cached: every press makes
- * a new file. A ref guards the press, because state lags a render behind a fast second one. A
- * download that is running when the person leaves the page is cancelled, so no file appears after
- * they have gone.
+ * The period is state of its own and never the range of the page. It opens on the last 30 days.
+ * Each type keeps its own draft, filled the first time it is chosen from the day in Vietnam at that
+ * moment, so choosing another type and coming back shows what was left. A press reads the file with
+ * the token in memory, checks the answer is the spreadsheet (the client refuses anything else),
+ * saves it under the name of the period that was sent, and says so in a toast. Nothing is cached:
+ * every press makes a new file. A ref guards the press, because state lags a render behind a fast
+ * second one. A download that is running when the person leaves the page is cancelled, so no file
+ * appears after they have gone.
  */
 export function useRevenueExport() {
   const api = useApi();
-  const [period, setPeriod] = useState<RevenueExportPeriod>(() =>
-    seedPeriod(DEFAULT_EXPORT_TYPE, todayInVietnam(new Date())),
-  );
+  const [type, setType] = useState<RevenueExportType>(DEFAULT_EXPORT_TYPE);
+  const [drafts, setDrafts] = useState<Drafts>(() => ({
+    [DEFAULT_EXPORT_TYPE]: seedPeriod(
+      DEFAULT_EXPORT_TYPE,
+      todayInVietnam(new Date()),
+    ),
+  }));
   const [failure, setFailure] = useState<ExportFailure | null>(null);
   const inFlight = useRef(false);
   const controller = useRef<AbortController | null>(null);
+
+  // A type is given a draft when it is chosen, so the fallback is only for the types' sake.
+  const period = drafts[type] ?? seedPeriod(type, todayInVietnam(new Date()));
 
   const read = useMutation({
     mutationFn: ({
@@ -51,8 +63,19 @@ export function useRevenueExport() {
   useEffect(() => () => controller.current?.abort(), []);
 
   // An old failure says nothing about a period that was not tried.
+  const chooseType = (next: RevenueExportType) => {
+    if (drafts[next] === undefined) {
+      setDrafts({
+        ...drafts,
+        [next]: seedPeriod(next, todayInVietnam(new Date())),
+      });
+    }
+    setType(next);
+    setFailure(null);
+  };
+
   const change = (next: RevenueExportPeriod) => {
-    setPeriod(next);
+    setDrafts((previous) => ({ ...previous, [next.type]: next }));
     setFailure(null);
   };
 
@@ -78,5 +101,13 @@ export function useRevenueExport() {
     }
   };
 
-  return { period, change, failure, pending: read.isPending, download };
+  return {
+    type,
+    period,
+    chooseType,
+    change,
+    failure,
+    pending: read.isPending,
+    download,
+  };
 }
