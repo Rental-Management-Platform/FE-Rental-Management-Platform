@@ -20,9 +20,11 @@ export const SEARCH_BAR_TEXTS = {
   keywordPlaceholder: "Tên đường, phường hoặc từ khóa",
   wardLabel: "Phường, xã",
   wardAll: "Tất cả phường, xã",
-  priceLegend: "Giá thuê mỗi tháng (₫)",
-  minPriceLabel: "Giá từ",
-  maxPriceLabel: "Giá đến",
+  // The legend is for a screen reader only. The unit is in the two labels, so no line of its own
+  // sits above the boxes and pushes the rest of the bar down.
+  priceLegend: "Khoảng giá thuê",
+  minPriceLabel: "Giá từ (₫/tháng)",
+  maxPriceLabel: "Giá đến (₫/tháng)",
   submit: "Tìm trọ",
   clearKeyword: "Xóa tìm kiếm",
   // The phone layout (spec 0016, AC-6, AC-11, AC-12, AC-19).

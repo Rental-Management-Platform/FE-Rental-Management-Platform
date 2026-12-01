@@ -41,19 +41,19 @@ import { FilterSheet } from "./filter-sheet";
 //
 // Below `md` the card has the keyword box, then two equal buttons, "Tìm trọ" and "Bộ lọc" (which
 // opens the sheet), and the ward and price boxes are hidden. From `md` there are two rows: keyword
-// and button, then the ward and the prices. From `lg` all of it is one row. A box with a visible
-// label is taller than the keyword box, so from `md` the ward box is pushed down by one label row
-// (28 px: a 20 px line and the 8 px gap), and at `lg` the keyword and the buttons by two (56 px:
-// the legend row and the label row of the prices), which puts every control on one line.
+// and button, then the ward and the prices. From `lg` all of it is one row. The ward and the two
+// prices each have a label row above the box, and the keyword box has none, so at `lg` the keyword
+// and the buttons are pushed down by that one row (28 px: a 20 px line and the 8 px gap), which
+// puts every control on one line. The legend of the prices is not drawn, so it adds no row.
 const BAR_GRID =
   "grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:gap-y-4 lg:grid-cols-[minmax(0,1fr)_12rem_19rem_auto] lg:items-start";
-const KEYWORD_CELL = "md:col-start-1 md:row-start-1 lg:pt-14";
+const KEYWORD_CELL = "md:col-start-1 md:row-start-1 lg:pt-7";
 const FILTERS_WRAP =
   "hidden gap-3 md:col-span-2 md:row-start-2 md:grid md:grid-cols-2 lg:contents";
-const WARD_PLACE = "md:pt-7 lg:col-start-2 lg:row-start-1";
+const WARD_PLACE = "lg:col-start-2 lg:row-start-1";
 const PRICE_PLACE = "lg:col-start-3 lg:row-start-1";
 const ACTIONS_CELL =
-  "grid grid-cols-2 gap-3 md:col-start-2 md:row-start-1 md:flex lg:col-start-4 lg:pt-14";
+  "grid grid-cols-2 gap-3 md:col-start-2 md:row-start-1 md:flex lg:col-start-4 lg:pt-7";
 
 // The room kept under each price box for the number line, so typing the first digit does not
 // make the card grow: a 20 px label, 8, the 44 px box, 8, and a 20 px line is 100 px.
@@ -92,13 +92,13 @@ export function SearchBoxFallback() {
       </div>
       <div className={FILTERS_WRAP} aria-hidden>
         {/* The live ward box has a label row above it (28 px), so the block starts 28 px lower
-            than `WARD_PLACE` puts the cell, or it would sit above the price blocks. */}
+            than the cell, or it would sit above the keyword box. */}
         <div className={cn("min-w-0", WARD_PLACE)}>
           <Skeleton className="mt-7 h-11" />
         </div>
-        {/* As tall as the prices: a 28 px legend row, then the 100 px field with its room. */}
-        <div className={cn("min-h-32 min-w-0", PRICE_PLACE)}>
-          <Skeleton className="mt-14 h-11" />
+        {/* As tall as the prices: the 100 px field with its label row and its room. */}
+        <div className={cn("min-h-25 min-w-0", PRICE_PLACE)}>
+          <Skeleton className="mt-7 h-11" />
         </div>
       </div>
       <div className={ACTIONS_CELL}>

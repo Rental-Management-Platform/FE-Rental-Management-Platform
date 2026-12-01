@@ -32,8 +32,9 @@ function useNumberLine(control: DraftControl, name: "minPrice" | "maxPrice") {
 }
 
 /**
- * The two price boxes, "Giá từ" and "Giá đến", in one `fieldset` with a visible legend (spec
- * 0016, AC-8). Each box takes digits only, shows what the number reads as, and tells its mistake
+ * The two price boxes, "Giá từ" and "Giá đến", in one `fieldset` whose legend is read by a screen
+ * reader and not drawn (spec 0016, AC-8): the unit is in each label, so the group has no line of
+ * its own and every box in the bar starts on the same line. Each box takes digits only, shows what the number reads as, and tells its mistake
  * after the first send. The two check each other (`deps`), so fixing "Giá từ" clears an error
  * that sits on "Giá đến". The boxes sit in two columns while each is at least 140 px wide, and in
  * one column when there is less room (AC-20).
@@ -55,7 +56,7 @@ export function PriceFields({
 
   return (
     <FieldSet className={cn("min-w-0 gap-2", className)}>
-      <FieldLegend variant="label" className="mb-2">
+      <FieldLegend variant="label" className="sr-only">
         {SEARCH_BAR_TEXTS.priceLegend}
       </FieldLegend>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))] gap-x-4 gap-y-3">
