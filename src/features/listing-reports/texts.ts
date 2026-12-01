@@ -5,6 +5,7 @@
 // (api-for-frontend.md 6.44), and their meaning is the table of that section.
 
 import type { ListingReportReason, ListingReportStatus } from "@/lib/api/types";
+import { formatCount } from "@/lib/format";
 
 /**
  * The five reasons in the order the dialog lists them. A tuple, so the schema builds its enum from
@@ -93,3 +94,66 @@ export const OWN_LISTING_TOAST = "Bạn không thể báo cáo tin của chính 
 // A failure that stays inside the dialog.
 
 export const PERMISSION_DENIED_MESSAGE = "Bạn không có quyền báo cáo tin";
+
+// "Báo cáo của tôi" (spec 0028, AC-12 to AC-16). A page has its title and its zones, and nothing
+// that explains them (the no guidance text rule): the words below are labels, states and results.
+
+export const MY_REPORTS_TITLE = "Báo cáo của tôi";
+
+export const MY_REPORTS_FORBIDDEN_MESSAGE =
+  "Bạn không có quyền xem báo cáo của mình.";
+
+export const MY_REPORTS_FAILED_TITLE = "Không tải được báo cáo của bạn";
+
+/** The title row of the list zone. A screen reader hears it again when the count changes. */
+export const myReportsHeading = (total: number) =>
+  `${formatCount(total)} báo cáo`;
+
+export const STATUS_NAV_LABEL = "Trạng thái báo cáo";
+
+export const TAB_ALL = "Tất cả";
+
+export const NO_REPORTS_TITLE = "Bạn chưa báo cáo tin nào";
+
+export const NO_MATCH_TITLE = "Không có báo cáo nào";
+
+export const PAGE_EMPTY_TITLE = "Trang này không có báo cáo";
+
+export const VIEW_LAST_PAGE = "Xem trang cuối";
+
+/** The button of a 400: the address held something the API refused, so the filters are cleared. */
+export const VIEW_ALL = "Xem tất cả";
+
+export const TABLE_CAPTION = "Báo cáo tôi đã gửi";
+
+export const COLUMN_LISTING = "Tin";
+
+export const COLUMN_REASON = "Lý do";
+
+export const COLUMN_SENT = "Ngày gửi";
+
+export const COLUMN_STATUS = "Trạng thái";
+
+export const COLUMN_ACTIONS = "Thao tác";
+
+/** What a row says after a click found its listing hidden or deleted. It stays until a reload. */
+export const LISTING_GONE_NOTICE = "Tin này không còn hiển thị";
+
+/** Read by a screen reader on the link of a row whose listing is being checked. */
+export const LISTING_CHECKING_LABEL = "Đang kiểm tra tin";
+
+// The detail of one report ("Xem chi tiết"). Nothing about an admin is here: the API sends none.
+
+export const DETAIL_TITLE = "Chi tiết báo cáo";
+
+export const DETAIL_LISTING_LABEL = "Tin";
+
+export const DETAIL_REASON_LABEL = "Lý do";
+
+export const DETAIL_NOTE_LABEL = "Ghi chú của bạn";
+
+export const DETAIL_SENT_LABEL = "Ngày gửi";
+
+export const DETAIL_STATUS_LABEL = "Trạng thái";
+
+export const DETAIL_CLOSED_LABEL = "Ngày đóng";

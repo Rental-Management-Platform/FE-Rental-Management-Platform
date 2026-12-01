@@ -37,6 +37,18 @@ export const mayReadOpenReport = (
   landlordId: string,
 ): boolean => mayReport(session, landlordId) && can(session, "report:read");
 
+/**
+ * True for a signed in person who may open "Báo cáo của tôi": not an admin (`GET /me/reports`
+ * answers 403 to an admin even when the key is granted) and with `report:read`. When this is false
+ * the page shows the forbidden state and makes no request, and the account menu has no item.
+ */
+export const mayReadMyReports = (
+  session: SessionState,
+): session is UserSession =>
+  session.status === "user" &&
+  session.user.accountType !== "admin" &&
+  can(session, "report:read");
+
 /** What the control on the listing page shows. One value, so it is easy to draw and to test. */
 export type ReportView =
   /** The session is loading, or the open read is pending: a 44 px box, nothing else. */

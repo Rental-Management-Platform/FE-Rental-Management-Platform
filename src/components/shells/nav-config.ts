@@ -1,4 +1,5 @@
 import {
+  FlagIcon,
   HeartIcon,
   LayoutDashboard,
   MessageCircle,
@@ -11,6 +12,7 @@ import {
 import { ACCOUNT_PATH } from "@/features/account/access";
 import { LANDLORD_CHAT_BASE, TENANT_CHAT_BASE } from "@/features/chat/access";
 import { FAVORITES_PATH } from "@/features/favorites/access";
+import { MY_REPORTS_PATH } from "@/features/listing-reports/access";
 import type { AccountType, PermissionKey } from "@/lib/api/types";
 import { homePathOf } from "@/lib/next-path";
 import { PRICING_PATH } from "@/lib/pricing-path";
@@ -101,6 +103,12 @@ export const ACCOUNT_LINKS: Record<"all" | AccountType, readonly NavItem[]> = {
       icon: MessageCircle,
       permission: "conversation:read",
     },
+    {
+      label: "Báo cáo của tôi",
+      href: MY_REPORTS_PATH,
+      icon: FlagIcon,
+      permission: "report:read",
+    },
   ],
   landlord: [
     { label: "Khu chủ trọ", href: LANDLORD_HOME, icon: LayoutDashboard },
@@ -109,6 +117,12 @@ export const ACCOUNT_LINKS: Record<"all" | AccountType, readonly NavItem[]> = {
       href: LANDLORD_CHAT_BASE,
       icon: MessageCircle,
       permission: "conversation:read",
+    },
+    {
+      label: "Báo cáo của tôi",
+      href: MY_REPORTS_PATH,
+      icon: FlagIcon,
+      permission: "report:read",
     },
   ],
   admin: [{ label: "Quản trị", href: ADMIN_HOME, icon: ShieldCheck }],
